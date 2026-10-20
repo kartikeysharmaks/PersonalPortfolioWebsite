@@ -1,0 +1,6 @@
+{
+  "languages": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3/SCSS", "SQL"],
+  "frontend": ["React.js", "Next.js", "React Native", "Tailwind CSS", "Redux", "Web Performance"],
+  "backend": ["Node.js", "Express.js", "REST APIs", "Sanity CMS", "MongoDB", "PostgreSQL"],
+  "tools": ["Git", "GitHub", "Vercel", "Docker", "Postman", "Webpack"]
+}

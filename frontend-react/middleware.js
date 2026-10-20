@@ -1,4 +1,4 @@
-// Vercel Edge Middleware for Content Negotiation and Agent 404s
+// Vercel Edge Middleware for Content Negotiation, OpenAPI, and Agent 404s
 // https://www.kartikeysharmaks.in/
 
 export const config = {
@@ -11,12 +11,26 @@ The requested resource does not exist on https://www.kartikeysharmaks.in.
 
 Please refer to the following available resources:
 - LLM Index: https://www.kartikeysharmaks.in/llms.txt
+- OpenAPI Spec: https://www.kartikeysharmaks.in/openapi.json
 - Agent Instructions: https://www.kartikeysharmaks.in/agent-instructions.txt
 - Developer Portal: https://www.kartikeysharmaks.in/developers/
 - Sitemap: https://www.kartikeysharmaks.in/sitemap.xml
 - About: https://www.kartikeysharmaks.in/about/
 - Contact: https://www.kartikeysharmaks.in/contact/
 `;
+
+const JSON_404 = JSON.stringify(
+  {
+    error: {
+      code: "not_found",
+      message: "The requested API endpoint was not found on this server.",
+      status: 404,
+      resolution: "Check the OpenAPI specification at https://www.kartikeysharmaks.in/openapi.json or consult https://www.kartikeysharmaks.in/developers/.",
+    },
+  },
+  null,
+  2
+);
 
 const KNOWN_PATHS = new Set([
   '/',
@@ -37,10 +51,17 @@ const KNOWN_PATHS = new Set([
   '/blog/travel-notes-from-uttarakhand/',
   '/llms.txt',
   '/agent-instructions.txt',
+  '/openapi.json',
+  '/api/openapi.json',
+  '/api/openapi.yaml',
+  '/api/profile.json',
+  '/api/skills.json',
+  '/api/projects.json',
+  '/api/contact.json',
+  '/api/travel.json',
   '/sitemap.xml',
   '/robots.txt',
   '/manifest.json',
-  '/api/profile.json',
   '/404.html',
   '/agent-pages.css',
 ]);
@@ -50,6 +71,7 @@ export default async function middleware(request) {
   const pathname = url.pathname;
   const accept = request.headers.get('accept') || '';
   const wantsMarkdown = accept.includes('text/markdown');
+  const wantsJson = accept.includes('application/json');
 
   // 1. Content Negotiation on Homepage
   // Accept: text/markdown -> return llms.txt content as text/markdown
@@ -69,11 +91,29 @@ export default async function middleware(request) {
       }
     } catch (_) {}
 
-    // Fallback redirect if fetch failed
     return Response.redirect(new URL('/llms.txt', request.url), 307);
   }
 
-  // 2. Agent-friendly 404s for Nonexistent Paths
+  // 2. OpenAPI Spec Alias (/openapi.json -> /api/openapi.json)
+  if (pathname === '/openapi.json') {
+    try {
+      const specUrl = new URL('/openapi.json', request.url);
+      const res = await fetch(specUrl);
+      if (res.ok) {
+        const text = await res.text();
+        return new Response(text, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Access-Control-Allow-Origin': '*',
+            'Vary': 'Accept, Accept-Encoding',
+          },
+        });
+      }
+    } catch (_) {}
+  }
+
+  // 3. Static asset check
   const isStatic =
     pathname.startsWith('/static/') ||
     pathname.endsWith('.png') ||
@@ -83,12 +123,26 @@ export default async function middleware(request) {
     pathname.endsWith('.ico') ||
     pathname.endsWith('.js') ||
     pathname.endsWith('.css') ||
-    pathname.endsWith('.json');
+    pathname.endsWith('.json') ||
+    pathname.endsWith('.yaml');
 
   const isKnown = KNOWN_PATHS.has(pathname) || isStatic;
 
+  // 4. Handle Nonexistent Paths
   if (!isKnown) {
-    // If agent asks for markdown on nonexistent path, return 404 with markdown body
+    // API routes return structured JSON error
+    if (pathname.startsWith('/api/') || wantsJson) {
+      return new Response(JSON_404, {
+        status: 404,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Access-Control-Allow-Origin': '*',
+          'Vary': 'Accept, Accept-Encoding',
+        },
+      });
+    }
+
+    // Agent probes requesting Markdown return Markdown 404
     if (wantsMarkdown) {
       return new Response(MARKDOWN_404, {
         status: 404,
@@ -99,7 +153,7 @@ export default async function middleware(request) {
       });
     }
 
-    // For standard clients probing nonexistent paths, return real 404 with HTML error page
+    // Browser navigation returns 404 HTML
     try {
       const notFoundUrl = new URL('/404.html', request.url);
       const res = await fetch(notFoundUrl);
@@ -124,6 +178,5 @@ export default async function middleware(request) {
     });
   }
 
-  // Allow known static routes and HTML to continue normally
   return undefined;
 }

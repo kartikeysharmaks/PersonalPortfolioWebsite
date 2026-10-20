@@ -9,10 +9,16 @@
   <url><loc>https://www.kartikeysharmaks.in/about/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/contact/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/privacy/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.kartikeysharmaks.in/developers/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/developers/</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/openapi.json</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/openapi.yaml</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/llms.txt</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/agent-instructions.txt</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/api/profile.json</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/skills.json</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/projects.json</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/contact.json</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/travel.json</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/blog/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/blog/building-accessible-react-interfaces/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.kartikeysharmaks.in/blog/travel-notes-from-uttarakhand/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>

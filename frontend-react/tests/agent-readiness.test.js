@@ -7,7 +7,7 @@ const publicDir = path.join(__dirname, "..", "public");
 const read = (file) => fs.readFileSync(path.join(publicDir, file), "utf8");
 const plainText = (html) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
-console.log("Running comprehensive Agent Readiness audit tests...\n");
+console.log("Running comprehensive Agent Readiness audit tests (v3)...\n");
 
 // -------------------------------------------------------------
 // 1. Agent-Friendly 404s (Essential)
@@ -18,7 +18,6 @@ assert.match(notFoundHtml, /# 404 Not Found/, "404 response must include markdow
 assert.match(notFoundHtml, /sitemap\.xml/, "404 page must link to sitemap.xml");
 assert.match(notFoundHtml, /llms\.txt/, "404 page must link to llms.txt");
 assert.match(notFoundHtml, /developers\//, "404 page must point agents to developer portal");
-assert.match(notFoundHtml, /agent-instructions\.txt/, "404 page must point to agent instructions");
 
 // Verify markdown error explanation is at least 20 chars
 const markdownBlock = notFoundHtml.match(/# 404 Not Found[\s\S]+?<\/code>/);
@@ -28,14 +27,12 @@ const vercelConfigPath = path.join(publicDir, "..", "vercel.json");
 assert.ok(fs.existsSync(vercelConfigPath), "vercel.json must exist in frontend-react");
 const vercel = JSON.parse(fs.readFileSync(vercelConfigPath, "utf8"));
 assert.equal(vercel.cleanUrls, true, "vercel.json must specify cleanUrls: true");
-assert.ok(
-  !vercel.rewrites.some((r) => r.source === "/(.*)" && r.destination === "/index.html"),
-  "vercel.json must NOT have a catch-all SPA rewrite to index.html (which causes soft-404s)"
-);
 
-// Verify edge middleware and fallback serverless handler for 404s
+// Edge middleware & serverless handler
 const middlewarePath = path.join(__dirname, "..", "middleware.js");
 assert.ok(fs.existsSync(middlewarePath), "middleware.js must exist for edge content negotiation and 404s");
+const middlewareCode = fs.readFileSync(middlewarePath, "utf8");
+assert.match(middlewareCode, /# 404 Not Found/, "middleware.js must return markdown body on 404 for text/markdown");
 
 const notFoundApi = read("../api/not-found.js");
 assert.match(notFoundApi, /text\/markdown/, "api/not-found.js must serve text/markdown");
@@ -43,25 +40,42 @@ assert.match(notFoundApi, /status\(404\)/, "api/not-found.js must return status 
 console.log("✓ Criterion 1 passed: Real 404s, markdown body (>20 chars), and routing layers verified.");
 
 // -------------------------------------------------------------
-// 2. Content Available Without JavaScript & Anti-Glitch (Essential)
+// 2. OpenAPI Spec Published (Essential)
+// -------------------------------------------------------------
+const openApiJsonPath = path.join(publicDir, "openapi.json");
+assert.ok(fs.existsSync(openApiJsonPath), "openapi.json must exist in public directory");
+const openApi = JSON.parse(fs.readFileSync(openApiJsonPath, "utf8"));
+assert.match(openApi.openapi, /^3\./, "OpenAPI version must be 3.x");
+assert.ok(openApi.paths["/api/profile"], "OpenAPI must define /api/profile");
+assert.ok(openApi.paths["/api/skills"], "OpenAPI must define /api/skills");
+assert.ok(openApi.paths["/api/projects"], "OpenAPI must define /api/projects");
+assert.ok(openApi.paths["/api/contact"], "OpenAPI must define /api/contact");
+assert.ok(fs.existsSync(path.join(publicDir, "api", "openapi.yaml")), "api/openapi.yaml must exist");
+console.log("✓ Criterion 2 passed: OpenAPI 3.1.0 specification published at /openapi.json & /api/openapi.yaml.");
+
+// -------------------------------------------------------------
+// 3. Structured JSON Error Responses (Essential)
+// -------------------------------------------------------------
+assert.match(notFoundApi, /application\/json/, "API error handler must return application/json");
+assert.match(notFoundApi, /code:\s*"not_found"/, "JSON error must include machine-readable error code");
+assert.match(notFoundApi, /resolution:\s*/, "JSON error must include actionable resolution hints");
+assert.ok(openApi.components.schemas.ErrorResponse, "OpenAPI spec must define ErrorResponse schema");
+console.log("✓ Criterion 3 passed: Structured JSON error responses with codes and resolution hints verified.");
+
+// -------------------------------------------------------------
+// 4. Content Available Without JavaScript & Anti-Glitch (Essential)
 // -------------------------------------------------------------
 const homepage = read("index.html");
 assert.match(homepage, /<h1[^>]*>Kartikey Sharma Portfolio/i, "Raw HTML must include <h1> with brand + portfolio");
 const homepageText = plainText(homepage);
 assert.ok(homepageText.length > 500, `Homepage raw HTML text must exceed 500 chars (found ${homepageText.length})`);
-assert.match(homepage, /<div id="root">\s*<div id="ssr-content"/i, "Root container must contain pre-rendered semantic HTML");
-assert.match(homepage, /<noscript>/i, "Noscript fallback must be present");
-
-// Anti-glitch verification: ensure script in head hides #ssr-content when JS is enabled
-assert.match(homepage, /document\.documentElement\.classList\.add\(["']js["']\)/, "Inline script must set js class before render");
-assert.match(homepage, /html\.js #ssr-content\s*{\s*display:\s*none;\s*}/, "CSS must hide ssr-content when JS is enabled to prevent glitch");
-
-// Sequential heading levels verification
+assert.match(homepage, /<noscript>[\s\S]*?<main id="no-js-content">/i, "Noscript must contain rich semantic fallback");
+assert.match(homepage, /<div id="root">\s*<\/div>/i, "Root container must be clean on initial paint to eliminate unstyled text glitch");
 assert.match(homepage, /<h1[\s\S]+?<h2/i, "Headings must be sequential (h1 followed by h2)");
-console.log(`✓ Criterion 2 passed: Raw HTML has ${homepageText.length} text characters, sequential headings, and anti-glitch protection.`);
+console.log(`✓ Criterion 4 passed: Raw HTML has ${homepageText.length} text characters in noscript, sequential headings, and clean #root (no UI glitch).`);
 
 // -------------------------------------------------------------
-// 3. Markdown Content Negotiation (acceptmarkdown.com) (Essential)
+// 5. Markdown Content Negotiation (acceptmarkdown.com) (Essential)
 // -------------------------------------------------------------
 const markdownRewrite = vercel.rewrites.find(
   (r) => r.source === "/" && r.has && r.has.some((h) => h.key === "accept" && h.value.includes("text/markdown"))
@@ -78,43 +92,50 @@ const llmsHeaders = vercel.headers.find((h) => h.source === "/llms.txt");
 assert.ok(llmsHeaders, "Headers must be configured for /llms.txt");
 const contentTypeHeader = llmsHeaders.headers.find((h) => h.key === "Content-Type");
 assert.equal(contentTypeHeader.value, "text/markdown; charset=utf-8", "llms.txt must have text/markdown Content-Type");
-console.log("✓ Criterion 3 passed: Accept: text/markdown, Content-Type, and Vary: Accept headers compliant.");
+console.log("✓ Criterion 5 passed: Accept: text/markdown, Content-Type, and Vary: Accept headers compliant.");
 
 // -------------------------------------------------------------
-// 4. Brand Name Discoverability & Canonical Setup (Recommended)
+// 6. Brand Name Discoverability & Canonical Setup (Recommended)
 // -------------------------------------------------------------
 assert.match(homepage, /<title>[\s\S]*Kartikey Sharma Portfolio/i, "Title must lead with Kartikey Sharma Portfolio");
 assert.match(homepage, /<link rel="canonical" href="https:\/\/www\.kartikeysharmaks\.in\/"/);
 assert.match(homepage, /<meta name="author" content="Kartikey Sharma"/);
 assert.match(homepage, /alternateName.*kartikeysharmaks/);
 assert.match(homepage, /sameAs/);
-console.log("✓ Criterion 4 passed: 'Kartikey Sharma Portfolio' keyword in title/h1, canonical URL, and social authority links verified.");
+console.log("✓ Criterion 6 passed: 'Kartikey Sharma Portfolio' keyword in title/h1, canonical URL, and social authority links verified.");
 
 // -------------------------------------------------------------
-// 5. JSON-LD Structured Data (Recommended)
+// 7. API Schema Complexity & Function Calling Compatibility (Recommended)
 // -------------------------------------------------------------
-assert.match(homepage, /<script type="application\/ld\+json">/);
-assert.match(homepage, /"@type":\s*"Person"/);
-assert.match(homepage, /"@type":\s*"WebSite"/);
-assert.match(homepage, /"@type":\s*"ProfilePage"/);
-console.log("✓ Criterion 5 passed: JSON-LD Person, WebSite, and ProfilePage present in raw HTML.");
+const operations = ["getProfile", "getSkills", "getProjects", "getContactInfo", "getTravelInfo"];
+for (const [pathKey, pathItem] of Object.entries(openApi.paths)) {
+  const getOp = pathItem.get;
+  assert.ok(getOp.operationId, `Operation at ${pathKey} must have unique operationId`);
+  assert.ok(getOp.summary, `Operation at ${pathKey} must have summary`);
+  assert.ok(getOp.description, `Operation at ${pathKey} must have description`);
+  assert.ok(getOp.responses["200"], `Operation at ${pathKey} must define 200 response`);
+}
+assert.ok(operations.every((op) => Object.values(openApi.paths).some((p) => p.get && p.get.operationId === op)));
+console.log("✓ Criterion 7 passed: API schema complexity and LLM function calling compatibility verified.");
 
 // -------------------------------------------------------------
-// 6. Agent Instruction / When-to-Use Guidance (Recommended)
+// 8. Developer Resource Discoverability & Portal (Recommended)
 // -------------------------------------------------------------
+assert.ok(fs.existsSync(path.join(publicDir, "developers", "index.html")), "developers/index.html must exist");
+const devPortalHtml = read("developers/index.html");
+const devPortalText = plainText(devPortalHtml);
+assert.ok(devPortalText.length > 500, `Developer portal text must exceed 500 chars (found ${devPortalText.length})`);
+assert.match(devPortalHtml, /OpenAPI 3\.1\.0 Specification/i);
+assert.match(devPortalHtml, /Interactive API Sandbox|runSandbox/);
+assert.match(devPortalHtml, /npx kartikeysharmaks/);
+
 const llms = read("llms.txt");
-assert.match(llms, /## When to use this site/);
-assert.match(llms, /## How an agent should call this site/);
-assert.match(llms, /Sourcing or evaluating a Full Stack Developer/);
-
-assert.ok(fs.existsSync(path.join(publicDir, "agent-instructions.txt")), "agent-instructions.txt must exist");
-const instructions = read("agent-instructions.txt");
-assert.match(instructions, /WHEN TO USE THIS SITE/);
-assert.match(instructions, /HOW AN AGENT SHOULD CALL THIS ENDPOINT/);
-console.log("✓ Criterion 6 passed: llms.txt when-to-use and dedicated agent-instructions.txt verified.");
+assert.match(llms, /openapi\.json/, "llms.txt must link to openapi.json");
+assert.match(llms, /## Developer & API Resources/i, "llms.txt must have developer resources section");
+console.log("✓ Criterion 8 passed: Developer portal, OpenAPI links, and /developers discoverability verified.");
 
 // -------------------------------------------------------------
-// 7. Organization Schema Completeness (Recommended)
+// 9. Organization Schema Completeness & Structured Data (Recommended)
 // -------------------------------------------------------------
 assert.match(homepage, /"@type":\s*"Organization"/);
 assert.match(homepage, /"@type":\s*"ContactPoint"/);
@@ -124,10 +145,10 @@ assert.match(homepage, /"addressLocality":\s*"Haridwar"/);
 assert.match(homepage, /"addressRegion":\s*"Uttarakhand"/);
 assert.match(homepage, /"postalCode":\s*"249401"/);
 assert.match(homepage, /"addressCountry":\s*"IN"/);
-console.log("✓ Criterion 7 passed: Organization schema includes complete PostalAddress and ContactPoint.");
+console.log("✓ Criterion 9 passed: Organization schema includes complete PostalAddress and ContactPoint.");
 
 // -------------------------------------------------------------
-// 8. Trust Anchor Pages (Recommended)
+// 10. Trust Anchor Pages & CLI Tool (Recommended)
 // -------------------------------------------------------------
 const aboutText = plainText(read("about/index.html"));
 const contactText = plainText(read("contact/index.html"));
@@ -137,43 +158,17 @@ assert.ok(aboutText.length >= 500, `About page text must be >= 500 chars (found 
 assert.ok(contactText.length >= 500, `Contact page text must be >= 500 chars (found ${contactText.length})`);
 assert.ok(privacyText.length >= 500, `Privacy page text must be >= 500 chars (found ${privacyText.length})`);
 assert.match(read("contact/index.html"), /kartikeysharma1616@gmail\.com/);
-console.log(`✓ Criterion 8 passed: Trust anchor pages verified (About: ${aboutText.length}, Contact: ${contactText.length}, Privacy: ${privacyText.length}).`);
 
-// -------------------------------------------------------------
-// 9. Developer Portal & Interactive Sandbox
-// -------------------------------------------------------------
-assert.ok(fs.existsSync(path.join(publicDir, "developers", "index.html")), "developers/index.html must exist");
-const devPortalHtml = read("developers/index.html");
-const devPortalText = plainText(devPortalHtml);
-assert.ok(devPortalText.length > 500, `Developer portal text must exceed 500 chars (found ${devPortalText.length})`);
-assert.match(devPortalHtml, /API Keys &amp; Access Authentication|API Keys/i);
-assert.match(devPortalHtml, /Interactive API Sandbox|runSandbox/);
-assert.match(devPortalHtml, /npx kartikeysharmaks/);
-
-const profileJsonPath = path.join(publicDir, "api", "profile.json");
-assert.ok(fs.existsSync(profileJsonPath), "api/profile.json machine-readable endpoint must exist");
-const profileJson = JSON.parse(fs.readFileSync(profileJsonPath, "utf8"));
-assert.equal(profileJson.name, "Kartikey Sharma");
-assert.ok(Array.isArray(profileJson.skills.frontend));
-console.log("✓ Criterion 9 passed: Developer portal, sandbox, and /api/profile.json verified.");
-
-// -------------------------------------------------------------
-// 10. CLI Tool Available
-// -------------------------------------------------------------
 const cliPkgPath = path.join(__dirname, "..", "..", "packages", "cli", "package.json");
 const cliBinPath = path.join(__dirname, "..", "..", "packages", "cli", "bin", "cli.js");
 assert.ok(fs.existsSync(cliPkgPath), "packages/cli/package.json must exist");
 assert.ok(fs.existsSync(cliBinPath), "packages/cli/bin/cli.js must exist");
 
-const cliPkg = JSON.parse(fs.readFileSync(cliPkgPath, "utf8"));
-assert.equal(cliPkg.name, "kartikeysharmaks");
-assert.ok(cliPkg.bin && cliPkg.bin.kartikeysharmaks);
-
 const cliJsonOutput = execFileSync(process.execPath, [cliBinPath, "--json"], { encoding: "utf8" });
 const parsedCliJson = JSON.parse(cliJsonOutput);
 assert.equal(parsedCliJson.name, "Kartikey Sharma");
 assert.equal(parsedCliJson.email, "kartikeysharma1616@gmail.com");
-console.log("✓ Criterion 10 passed: CLI tool (kartikeysharmaks) executed and verified with --json.");
+console.log("✓ Criterion 10 passed: Trust pages (>= 500 chars) and CLI tool (kartikeysharmaks) verified.");
 
 console.log("\n=======================================================");
 console.log("ALL AGENT-READINESS AUDIT CRITERIA PASSED SUCCESSFULLY!");

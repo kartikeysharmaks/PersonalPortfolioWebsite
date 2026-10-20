@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "title": "Personal Portfolio & Agent Platform",
+      "description": "Retro-brutalist personal portfolio website and AI-ready platform built with React 18, Node.js, and Sanity CMS.",
+      "technologies": ["React.js", "Node.js", "Sanity CMS", "Tailwind CSS", "Vercel"],
+      "projectUrl": "https://www.kartikeysharmaks.in/",
+      "codeUrl": "https://github.com/kartikeysharmaks/PersonalPortfolioWebsite"
+    },
+    {
+      "title": "Interactive Travel & Place Guides",
+      "description": "Place-based travel documentaries and guides covering Uttarakhand, Haridwar, Rishikesh, and the Himalayas.",
+      "technologies": ["Photography", "Cinematography", "Storytelling"],
+      "projectUrl": "https://www.instagram.com/kartikeysharmaks/",
+      "codeUrl": "https://github.com/kartikeysharmaks"
+    }
+  ]
+}
