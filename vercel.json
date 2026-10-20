@@ -10,11 +10,6 @@
       "source": "/index.html",
       "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
       "destination": "/llms.txt"
-    },
-    {
-      "source": "/((?!about|contact|privacy|developers|blog|llms\\.txt|agent-instructions\\.txt|api|sitemap\\.xml|robots\\.txt|static|favicon\\.ico).*)/?$",
-      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
-      "destination": "/api/not-found"
     }
   ],
   "headers": [
@@ -32,13 +27,20 @@
       ]
     },
     {
+      "source": "/openapi.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
       "source": "/agent-instructions.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     },
     {
-      "source": "/api/profile.json",
+      "source": "/api/(.*)",
       "headers": [
         { "key": "Content-Type", "value": "application/json; charset=utf-8" },
         { "key": "Access-Control-Allow-Origin", "value": "*" }
