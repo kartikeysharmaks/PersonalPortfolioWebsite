@@ -4,6 +4,16 @@
     <loc>https://www.kartikeysharmaks.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-10-20</lastmod>
   </url>
+  <url><loc>https://www.kartikeysharmaks.in/about/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/contact/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/privacy/</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/developers/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/llms.txt</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/agent-instructions.txt</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/api/profile.json</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/blog/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/blog/building-accessible-react-interfaces/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.kartikeysharmaks.in/blog/travel-notes-from-uttarakhand/</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
 </urlset>

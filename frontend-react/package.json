@@ -19,6 +19,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:agent": "node tests/agent-readiness.test.js",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

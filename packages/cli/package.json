@@ -1,0 +1,34 @@
+{
+  "name": "kartikeysharmaks",
+  "version": "1.0.0",
+  "description": "Official CLI for Kartikey Sharma (@kartikeysharmaks) - Software Engineer & Travel Creator",
+  "main": "bin/cli.js",
+  "bin": {
+    "kartikeysharmaks": "bin/cli.js",
+    "kartikey": "bin/cli.js"
+  },
+  "keywords": [
+    "kartikeysharmaks",
+    "portfolio",
+    "resume",
+    "developer",
+    "cli",
+    "agent",
+    "full-stack"
+  ],
+  "author": "Kartikey Sharma <kartikeysharma1616@gmail.com> (https://www.kartikeysharmaks.in/)",
+  "license": "MIT",
+  "homepage": "https://www.kartikeysharmaks.in/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kartikeysharmaks/PersonalPortfolioWebsite.git"
+  },
+  "files": [
+    "bin",
+    "data",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

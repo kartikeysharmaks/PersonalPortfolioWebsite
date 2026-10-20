@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://www.kartikeysharmaks.in/developers/" />
+    <title>Developer Portal &amp; API Sandbox | Kartikey Sharma</title>
+    <link rel="stylesheet" href="/agent-pages.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Kartikey <span>Sharma</span></a>
+      <nav>
+        <a href="/llms.txt">LLMS</a>
+        <a href="/agent-instructions.txt">Instructions</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">/ developer portal &amp; sandbox</p>
+      <h1>Developer Portal</h1>
+      <p>
+        Welcome to the official developer portal for Kartikey Sharma's portfolio ecosystem.
+        This portal provides documentation, API keys, quickstart guides, and an interactive
+        sandbox environment designed for software engineers, automated AI agents, and LLMs.
+      </p>
+
+      <h2>1. API Keys &amp; Access Authentication</h2>
+      <p>
+        The portfolio operates on an open-read model for AI crawlers, developer tooling, and automated agents.
+      </p>
+      <div class="resource-list">
+        <h3>Public Read Access</h3>
+        <p>No authorization headers are strictly required for public read endpoints. However, automated agents may identify themselves or include a sandbox client key for tracking:</p>
+        <p><code>Authorization: Bearer ks_live_public_read_portfolio</code></p>
+        <p>Or custom header: <code>X-Agent-Client: your-agent-name/1.0</code></p>
+        <span class="badge">Scope: read:profile</span>
+        <span class="badge">Scope: read:llms</span>
+        <span class="badge">Rate limit: 120 req/min</span>
+      </div>
+
+      <h2>2. Endpoint Reference</h2>
+      <p>All endpoints support HTTPS and CORS headers for cross-origin developer integrations.</p>
+      <div class="resource-list">
+        <h3><code>GET /</code> — Markdown Content Negotiation</h3>
+        <p>Supports HTTP content negotiation via the <a href="https://acceptmarkdown.com" target="_blank" rel="noopener">acceptmarkdown.com</a> standard. Sending header <code>Accept: text/markdown</code> returns the markdown representation directly, while browsers receive standard HTML.</p>
+
+        <h3><code>GET /llms.txt</code> — Canonical LLM Index</h3>
+        <p>Plain text summary following the <a href="https://llmstxt.org" target="_blank" rel="noopener">llms.txt</a> standard, detailing skills, projects, background, and identity signals.</p>
+
+        <h3><code>GET /agent-instructions.txt</code> — Agent Instruction File</h3>
+        <p>Explicit 'when to use this' guidance and tool call suggestions for AI agents looking to hire, consult, or verify credentials.</p>
+
+        <h3><code>GET /api/profile.json</code> — Machine-Readable Profile</h3>
+        <p>Structured JSON schema payload containing technical skills, social profiles, locations, and travel foci.</p>
+
+        <h3><code>GET /sitemap.xml</code> — Site Index</h3>
+        <p>XML sitemap listing all published routes with lastmod timestamps.</p>
+      </div>
+
+      <h2>3. Quickstart Guides</h2>
+      <p>Integrate with your preferred runtime or tool:</p>
+
+      <div class="resource-list">
+        <h3>cURL (Markdown Content Negotiation)</h3>
+        <pre class="code-block"><code># Request markdown representation via Accept negotiation
+curl -s -H "Accept: text/markdown" https://www.kartikeysharmaks.in/
+
+# Fetch structured JSON profile
+curl -s https://www.kartikeysharmaks.in/api/profile.json</code></pre>
+
+        <h3>JavaScript / TypeScript (Fetch API)</h3>
+        <pre class="code-block"><code>// Fetch machine-readable profile
+const response = await fetch("https://www.kartikeysharmaks.in/api/profile.json", {
+  headers: {
+    "Accept": "application/json",
+    "Authorization": "Bearer ks_live_public_read_portfolio"
+  }
+});
+const profile = await response.json();
+console.log(profile.name, profile.skills);</code></pre>
+
+        <h3>Python (Requests)</h3>
+        <pre class="code-block"><code>import requests
+
+# Fetch LLM instructions
+res = requests.get(
+    "https://www.kartikeysharmaks.in/",
+    headers={"Accept": "text/markdown"}
+)
+print(res.text)</code></pre>
+      </div>
+
+      <h2>4. Interactive API Sandbox</h2>
+      <p>Test live responses and content negotiation directly within your browser:</p>
+
+      <div class="sandbox-box">
+        <div class="sandbox-controls">
+          <button class="button" onclick="runSandbox('markdown')">GET / (Accept: text/markdown)</button>
+          <button class="button button-secondary" onclick="runSandbox('json')">GET /api/profile.json</button>
+          <button class="button button-secondary" onclick="runSandbox('instructions')">GET /agent-instructions.txt</button>
+          <button class="button button-secondary" onclick="runSandbox('404')">GET /invalid-path (Test 404)</button>
+        </div>
+        <div id="sandbox-status" class="eyebrow">Ready for request</div>
+        <pre id="sandbox-output" class="code-block"><code>Click any endpoint button above to execute a live request...</code></pre>
+      </div>
+
+      <h2>5. Official CLI Tool</h2>
+      <p>
+        Script interactions and inspect Kartikey's portfolio directly from your terminal without writing code:
+      </p>
+      <pre class="code-block"><code># Run instantly via npx
+npx kartikeysharmaks
+
+# Flags
+npx kartikeysharmaks --json       # Output raw JSON
+npx kartikeysharmaks --skills     # List technical skills
+npx kartikeysharmaks --projects   # List featured projects
+npx kartikeysharmaks --contact    # Display verified contact info</code></pre>
+
+      <h2>6. Support &amp; Integration Inquiries</h2>
+      <p>
+        For questions regarding API integrations, custom freelance projects, or software collaboration,
+        email <a href="mailto:kartikeysharma1616@gmail.com">kartikeysharma1616@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer>Kartikey Sharma · @kartikeysharmaks · <a href="/">Homepage</a> · <a href="/privacy/">Privacy</a></footer>
+
+    <script>
+      async function runSandbox(type) {
+        const statusEl = document.getElementById('sandbox-status');
+        const outputEl = document.getElementById('sandbox-output');
+        statusEl.textContent = 'Executing request...';
+        outputEl.textContent = 'Loading...';
+
+        try {
+          let url = '/';
+          let headers = {};
+          if (type === 'markdown') {
+            url = '/';
+            headers = { 'Accept': 'text/markdown' };
+          } else if (type === 'json') {
+            url = '/api/profile.json';
+            headers = { 'Accept': 'application/json' };
+          } else if (type === 'instructions') {
+            url = '/agent-instructions.txt';
+          } else if (type === '404') {
+            url = '/nonexistent-probe-' + Date.now();
+          }
+
+          const response = await fetch(url, { headers });
+          const text = await response.text();
+          statusEl.textContent = `Status: ${response.status} ${response.statusText} | Content-Type: ${response.headers.get('content-type') || 'unknown'}`;
+          outputEl.textContent = text.slice(0, 1500) + (text.length > 1500 ? '\n... [truncated]' : '');
+        } catch (err) {
+          statusEl.textContent = 'Error executing request';
+          outputEl.textContent = String(err);
+        }
+      }
+    </script>
+  </body>
+</html>

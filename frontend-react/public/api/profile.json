@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Kartikey Sharma",
+  "handle": "@kartikeysharmaks",
+  "title": "Software Engineer & Travel Content Creator",
+  "canonical_url": "https://www.kartikeysharmaks.in/",
+  "location": {
+    "city": "Haridwar",
+    "state": "Uttarakhand",
+    "country": "India",
+    "postal_code": "249401"
+  },
+  "contact": {
+    "email": "kartikeysharma1616@gmail.com",
+    "preferred_channel": "email"
+  },
+  "skills": {
+    "languages": ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3/SCSS", "SQL"],
+    "frontend": ["React.js", "Next.js", "React Native", "Tailwind CSS", "Redux", "Web Vitals"],
+    "backend": ["Node.js", "Express", "REST APIs", "Sanity CMS", "MongoDB", "PostgreSQL"],
+    "tools": ["Git", "GitHub", "Vercel", "Docker", "Postman", "Webpack"]
+  },
+  "profiles": {
+    "github": "https://github.com/kartikeysharmaks",
+    "linkedin": "https://www.linkedin.com/in/kartikeysharmaks/",
+    "instagram": "https://www.instagram.com/kartikeysharmaks/",
+    "youtube": "https://www.youtube.com/@kartikeysharmaks",
+    "x": "https://x.com/kartikey0302",
+    "dev_to": "https://dev.to/kartikeysharmaks",
+    "medium": "https://medium.com/@kartikeysharmaks"
+  },
+  "travel": {
+    "focus": "Uttarakhand, Himalayas & India",
+    "destinations": ["Haridwar", "Rishikesh", "Nainital", "Mussoorie", "Chopta", "Kedarnath", "Auli"],
+    "media": ["Photography", "Cinematography", "Travel Guides"]
+  },
+  "agent_resources": {
+    "llms_txt": "https://www.kartikeysharmaks.in/llms.txt",
+    "agent_instructions": "https://www.kartikeysharmaks.in/agent-instructions.txt",
+    "sitemap": "https://www.kartikeysharmaks.in/sitemap.xml",
+    "developers": "https://www.kartikeysharmaks.in/developers/",
+    "cli": "npx kartikeysharmaks"
+  }
+}

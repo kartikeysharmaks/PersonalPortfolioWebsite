@@ -103,6 +103,29 @@ export const personSchema = {
   ],
 };
 
+export const organizationSchema = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}#organization`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  email: "kartikeysharma1616@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Haridwar",
+    addressRegion: "Uttarakhand",
+    postalCode: "249401",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: "kartikeysharma1616@gmail.com",
+    contactType: "professional inquiries",
+    availableLanguage: ["en", "hi"],
+  },
+  sameAs: personSchema.sameAs,
+};
+
 export const websiteSchema = {
   "@type": "WebSite",
   "@id": `${SITE_URL}#website`,
@@ -144,6 +167,7 @@ export const jsonLdGraph = {
 
   "@graph": [
     personSchema,
+    organizationSchema,
     websiteSchema,
     profilePageSchema,
   ],
