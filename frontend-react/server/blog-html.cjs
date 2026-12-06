@@ -1,5 +1,4 @@
 const imageUrlBuilder = require("@sanity/image-url");
-const { escapeHTML, toHTML } = require("@portabletext/to-html");
 const { projectId, dataset } = require("./sanity.cjs");
 const categories = require("./blog-categories.json");
 
@@ -7,7 +6,8 @@ const origin = "https://kartikeysharmaks.in";
 const name = "Kartikey Sharma";
 const fonts = "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Syne:wght@700;800&amp;display=swap";
 const intro = "Notes on building software, learning in public, and finding stories on the road.";
-const e = (text) => escapeHTML(String(text ?? ""));
+const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;" };
+const e = (text) => String(text ?? "").replace(/[&<>"']/g, (character) => entities[character]);
 
 function imageURL(source, width) {
   if (!source?.asset?._ref || !projectId()) return "";
@@ -119,7 +119,8 @@ function renderIndex(posts, category = "") {
   });
 }
 
-function renderPost(post) {
+async function renderPost(post) {
+  const { toHTML } = await import("@portabletext/to-html");
   const topic = categories[post.category];
   const contents = toHTML(post.body || [], {
     components: {

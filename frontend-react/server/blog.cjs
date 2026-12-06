@@ -84,7 +84,7 @@ function createBlogHandler(query = querySanity) {
 
       if (isArticleSlug(slug)) {
         const post = await query(article, { ...params, slug }) || legacy.find((item) => item.slug === slug);
-        if (post) return reply(res, 200, "text/html", renderPost(post));
+        if (post) return reply(res, 200, "text/html", await renderPost(post));
       }
 
       return reply(res, 404, "text/html", renderMessage("Post not found", "This post may have moved or been removed.", "/blog"));
