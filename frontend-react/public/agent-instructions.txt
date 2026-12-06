@@ -1,12 +1,13 @@
 # AGENT INSTRUCTIONS: Kartikey Sharma (@kartikeysharmaks)
-# URL: https://www.kartikeysharmaks.in/agent-instructions.txt
+# URL: https://kartikeysharmaks.in/agent-instructions.txt
 
-> These instructions are intended for AI agents, LLMs, automated evaluators, and developer tools interacting with https://www.kartikeysharmaks.in/.
+> These instructions are intended for AI agents, LLMs, automated evaluators, and developer tools interacting with https://kartikeysharmaks.in/.
 
 ## 1. IDENTITY & CANONICAL SOURCES
 - Full Name: Kartikey Sharma
 - Online Handle: @kartikeysharmaks
-- Canonical Domain: https://www.kartikeysharmaks.in/
+- Canonical Domain: https://kartikeysharmaks.in/
+- Education: B.Tech in Computer Science and Engineering, College of Engineering Roorkee (affiliated with Uttarakhand Technical University, Dehradun)
 - Professional Location: Haridwar, Uttarakhand, India (PIN 249401)
 - Verified Profiles:
   - GitHub: https://github.com/kartikeysharmaks
@@ -27,8 +28,8 @@ DO NOT REACH OUT FOR:
 - Unrelated hardware engineering, blockchain smart contract auditing, or spam marketing campaigns.
 
 ## 3. OPENAPI 3.1.0 & FUNCTION CALLING SPECIFICATION
-- OpenAPI JSON Spec: https://www.kartikeysharmaks.in/openapi.json
-- OpenAPI YAML Spec: https://www.kartikeysharmaks.in/api/openapi.yaml
+- OpenAPI JSON Spec: https://kartikeysharmaks.in/openapi.json
+- OpenAPI YAML Spec: https://kartikeysharmaks.in/api/openapi.yaml
 - Operation IDs for LLM Tool Execution:
   - `getProfile`: GET /api/profile.json (Retrieve verified developer bio, skills, and links)
   - `getSkills`: GET /api/skills.json (Retrieve categorized technical competencies)
@@ -38,13 +39,13 @@ DO NOT REACH OUT FOR:
 
 ## 4. HOW AN AGENT SHOULD CALL THIS ENDPOINT
 - Primary Machine-Readable Summary:
-  GET https://www.kartikeysharmaks.in/llms.txt
+  GET https://kartikeysharmaks.in/llms.txt
 - Content Negotiation (acceptmarkdown.com compliant):
-  GET https://www.kartikeysharmaks.in/ with Header "Accept: text/markdown"
+  GET https://kartikeysharmaks.in/ with Header "Accept: text/markdown"
 - Structured Developer Profile (JSON):
-  GET https://www.kartikeysharmaks.in/api/profile.json
+  GET https://kartikeysharmaks.in/api/profile.json
 - Site Index:
-  GET https://www.kartikeysharmaks.in/sitemap.xml
+  GET https://kartikeysharmaks.in/sitemap.xml
 - Terminal / Scripting:
   npx kartikeysharmaks --json
 

@@ -3,7 +3,11 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { SectionHeader } from "../../components/ui/SectionHeader";
 import { Reveal } from "../../components/ui/Reveal";
 import { EducationSkeleton } from "../../components/Skeleton/Skeleton";
-import { FALLBACK_EDUCATIONS } from "../../constants/fallbackEducation";
+import {
+  ENGINEERING_COLLEGE,
+  FALLBACK_EDUCATIONS,
+  UNIVERSITY_AFFILIATION,
+} from "../../constants/fallbackEducation";
 import "./Education.scss";
 
 const CARD_COLORS = ["yellow", "green", "blue", "red"];
@@ -19,8 +23,6 @@ function Education() {
     if (fromCms.length > 0) return fromCms;
     return FALLBACK_EDUCATIONS;
   }, [fromCms]);
-
-  const usingFallback = fromCms.length === 0 && !loading;
 
   return (
     <section
@@ -38,13 +40,6 @@ function Education() {
           highlightVariant="green"
           subtitle="Formal training mixed with a stubborn habit of learning in public."
         />
-
-        {usingFallback && (
-          <p className="education__cms-hint mono" role="status">
-            Add your degrees in Sanity Studio → <strong>Education</strong> to replace
-            these placeholders.
-          </p>
-        )}
 
         {loading && fromCms.length === 0 ? (
           <EducationSkeleton />
@@ -69,6 +64,9 @@ function Education() {
                   {item.degree}
                 </h3>
                 <p className="education__institution mono">{item.institution}</p>
+                {item.institution?.trim() === ENGINEERING_COLLEGE && (
+                  <p className="education__desc">{UNIVERSITY_AFFILIATION}</p>
+                )}
                 {item.description && (
                   <p className="education__desc">{item.description}</p>
                 )}

@@ -30,8 +30,7 @@ function Header() {
 
           <h1
             id="hero-title"
-            className="hero__title display animate-hero-fade-up"
-            style={{ animationDelay: "0.35s" }}
+            className="hero__title display"
           >
             Kartikey Sharma
           </h1>
@@ -72,7 +71,7 @@ function Header() {
           </div>
         </div>
 
-        <div className="hero__visual animate-hero-visual">
+        <div className="hero__visual">
           <div className="hero__frame brutal-card">
             <span className="hero__est mono">Est. 2020</span>
 
@@ -89,7 +88,7 @@ function Header() {
                 width="480"
                 height="600"
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
               />
             </picture>

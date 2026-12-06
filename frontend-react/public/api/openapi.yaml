@@ -2,23 +2,26 @@ openapi: 3.1.0
 info:
   title: Kartikey Sharma Portfolio & Developer API
   version: 1.0.0
-  description: Official machine-readable developer API for Kartikey Sharma (@kartikeysharmaks) — Software Engineer & Travel Creator. Designed for AI agents, LLMs, function calling, and automated developer tooling.
+  description: >-
+    Official machine-readable developer API for Kartikey Sharma (@kartikeysharmaks) — Software
+    Engineer & Travel Creator. Designed for AI agents, LLMs, function calling, and automated
+    developer tooling.
   contact:
     name: Kartikey Sharma
     email: kartikeysharma1616@gmail.com
-    url: https://www.kartikeysharmaks.in/
+    url: 'https://kartikeysharmaks.in/'
   license:
     name: MIT
-    url: https://opensource.org/licenses/MIT
+    url: 'https://opensource.org/licenses/MIT'
 servers:
-  - url: https://www.kartikeysharmaks.in
+  - url: 'https://kartikeysharmaks.in'
     description: Canonical Production Server
 paths:
-  /api/profile:
+  /api/profile.json:
     get:
       operationId: getProfile
-      summary: Retrieve complete verified developer profile
-      description: Returns the complete profile of Kartikey Sharma, including full bio, contact details, categorized technical skills, social profiles, and travel content focus.
+      summary: Retrieve Kartikey Sharma’s portfolio profile
+      description: 'Returns education, contact details, technical skills, public profiles, and travel interests.'
       responses:
         '200':
           description: Full developer profile successfully retrieved
@@ -32,11 +35,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /api/skills:
+  /api/skills.json:
     get:
       operationId: getSkills
       summary: Retrieve categorized technical skills
-      description: Returns categorized programming languages, frontend libraries, backend technologies, databases, and DevOps tools mastered by Kartikey Sharma.
+      description: >-
+        Returns categorized programming languages, frontend libraries, backend technologies,
+        databases, and DevOps tools mastered by Kartikey Sharma.
       responses:
         '200':
           description: Technical skills list retrieved successfully
@@ -50,11 +55,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /api/projects:
+  /api/projects.json:
     get:
       operationId: getProjects
       summary: Retrieve featured software engineering projects
-      description: Returns a list of production web applications, open-source repositories, and client projects built by Kartikey Sharma.
+      description: >-
+        Returns a list of production web applications, open-source repositories, and client projects
+        built by Kartikey Sharma.
       responses:
         '200':
           description: Projects list retrieved successfully
@@ -68,11 +75,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /api/contact:
+  /api/contact.json:
     get:
       operationId: getContactInfo
       summary: Retrieve official contact channels and social profiles
-      description: Returns official email address, physical location, and verified profile URLs across GitHub, LinkedIn, Instagram, and Twitter/X.
+      description: >-
+        Returns official email address, physical location, and verified profile URLs across GitHub,
+        LinkedIn, Instagram, and Twitter/X.
       responses:
         '200':
           description: Contact information retrieved successfully
@@ -86,11 +95,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-  /api/travel:
+  /api/travel.json:
     get:
       operationId: getTravelInfo
       summary: Retrieve travel content creator portfolio and destinations
-      description: Returns travel destinations documented by Kartikey Sharma across Uttarakhand and India, including media channels and photography topics.
+      description: >-
+        Returns travel destinations documented by Kartikey Sharma across Uttarakhand and India,
+        including media channels and photography topics.
       responses:
         '200':
           description: Travel creator portfolio retrieved successfully
@@ -108,7 +119,16 @@ components:
   schemas:
     Profile:
       type: object
-      required: [name, handle, title, website, email, skills, social]
+      required:
+        - name
+        - handle
+        - title
+        - canonical_url
+        - education
+        - location
+        - contact
+        - skills
+        - profiles
       properties:
         name:
           type: string
@@ -119,23 +139,60 @@ components:
         title:
           type: string
           example: Software Engineer & Travel Content Creator
-        website:
-          type: string
-          format: uri
-          example: https://www.kartikeysharmaks.in/
-        email:
-          type: string
-          format: email
-          example: kartikeysharma1616@gmail.com
-        bio:
-          type: string
         skills:
           $ref: '#/components/schemas/Skills'
-        social:
+        canonical_url:
+          type: string
+          format: uri
+          example: 'https://kartikeysharmaks.in/'
+        education:
+          type: object
+          required:
+            - degree
+            - institution
+            - affiliated_university
+          properties:
+            degree:
+              type: string
+            institution:
+              type: string
+            affiliated_university:
+              type: string
+        location:
+          type: object
+          required:
+            - city
+            - state
+            - country
+            - postal_code
+          properties:
+            city:
+              type: string
+            state:
+              type: string
+            country:
+              type: string
+            postal_code:
+              type: string
+        contact:
+          type: object
+          required:
+            - email
+          properties:
+            email:
+              type: string
+              format: email
+            preferred_channel:
+              type: string
+        profiles:
           $ref: '#/components/schemas/SocialProfiles'
     Skills:
       type: object
-      required: [languages, frontend, backend, tools]
+      required:
+        - languages
+        - frontend
+        - backend
+        - tools
       properties:
         languages:
           type: array
@@ -155,13 +212,17 @@ components:
             type: string
     ProjectsList:
       type: object
-      required: [projects]
+      required:
+        - projects
       properties:
         projects:
           type: array
           items:
             type: object
-            required: [title, description, technologies]
+            required:
+              - title
+              - description
+              - technologies
             properties:
               title:
                 type: string
@@ -179,7 +240,10 @@ components:
                 format: uri
     Contact:
       type: object
-      required: [email, location, social]
+      required:
+        - email
+        - location
+        - social
       properties:
         email:
           type: string
@@ -187,7 +251,11 @@ components:
           example: kartikeysharma1616@gmail.com
         location:
           type: object
-          required: [city, state, country, postalCode]
+          required:
+            - city
+            - state
+            - country
+            - postalCode
           properties:
             city:
               type: string
@@ -223,7 +291,10 @@ components:
           format: uri
     Travel:
       type: object
-      required: [regions, destinations, topics]
+      required:
+        - regions
+        - destinations
+        - topics
       properties:
         regions:
           type: array
@@ -239,15 +310,24 @@ components:
             type: string
     ErrorResponse:
       type: object
-      required: [error]
+      required:
+        - error
       properties:
         error:
           type: object
-          required: [code, message, status, resolution]
+          required:
+            - code
+            - message
+            - status
+            - resolution
           properties:
             code:
               type: string
-              enum: [not_found, bad_request, method_not_allowed, internal_error]
+              enum:
+                - not_found
+                - bad_request
+                - method_not_allowed
+                - internal_error
               example: not_found
             message:
               type: string
@@ -257,4 +337,6 @@ components:
               example: 404
             resolution:
               type: string
-              example: Check the OpenAPI specification at https://www.kartikeysharmaks.in/openapi.json or consult https://www.kartikeysharmaks.in/developers/.
+              example: >-
+                Check the OpenAPI specification at https://kartikeysharmaks.in/openapi.json or
+                consult https://kartikeysharmaks.in/developers.

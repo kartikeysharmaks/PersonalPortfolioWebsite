@@ -1,13 +1,13 @@
-/** Shown when no Education documents exist in Sanity yet. Replace via CMS → Education. */
+export const ENGINEERING_COLLEGE = "College of Engineering Roorkee";
+export const UNIVERSITY_AFFILIATION = "Affiliated with Uttarakhand Technical University, Dehradun.";
+
+/** Public education shown when Sanity education records are unavailable. */
 export const FALLBACK_EDUCATIONS = [
   {
-    degree: "Bachelor's in Computer Science",
-    institution: "University program",
-    period: "2018 — 2022",
-    description:
-      "Core CS fundamentals — data structures, OOP, databases, and software engineering practice.",
+    degree: "B.Tech in Computer Science and Engineering",
+    institution: ENGINEERING_COLLEGE,
+    period: "Aug 2019 – June 2023",
     tag: null,
-    _fallback: true,
   },
   {
     degree: "Self-taught & certifications",
@@ -16,6 +16,5 @@ export const FALLBACK_EDUCATIONS = [
     description:
       "React, Next.js, Node.js, React Native, and modern tooling — learning by building and shipping.",
     tag: "FOREVER",
-    _fallback: true,
   },
 ];

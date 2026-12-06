@@ -3,7 +3,7 @@
 /**
  * Official CLI tool for Kartikey Sharma (@kartikeysharmaks)
  * Software Engineer & Travel Content Creator
- * https://www.kartikeysharmaks.in/
+ * https://kartikeysharmaks.in/
  */
 
 const fs = require("node:fs");
@@ -88,6 +88,7 @@ if (args.includes("--markdown")) {
 
 ${profile.bio}
 
+- **Education**: ${profile.education.degree}, ${profile.education.institution} (affiliated with ${profile.education.affiliated_university})
 - **Website**: ${profile.website}
 - **Email**: ${profile.email}
 - **LLMs Index**: ${profile.resources.llms}
@@ -103,14 +104,14 @@ const card = `
 |  Software Engineer (Full Stack Developer) & Travel Creator       |
 +------------------------------------------------------------------+
 |  Location:   Haridwar, Uttarakhand, India                        |
-|  Website:    https://www.kartikeysharmaks.in/                    |
+|  Website:    https://kartikeysharmaks.in/                        |
 |  Email:      kartikeysharma1616@gmail.com                        |
 |  GitHub:     https://github.com/kartikeysharmaks                 |
 |  LinkedIn:   https://www.linkedin.com/in/kartikeysharmaks/       |
 |  Instagram:  https://www.instagram.com/kartikeysharmaks/        |
 +------------------------------------------------------------------+
 |  Core Stack: React.js, Next.js, Node.js, TypeScript, Sanity CMS   |
-|  Endpoints:  /llms.txt | /agent-instructions.txt | /developers/ |
+|  Endpoints:  /llms.txt | /agent-instructions.txt | /developers |
 +------------------------------------------------------------------+
 |  Run 'npx kartikeysharmaks --help' for flags and JSON outputs.   |
 +------------------------------------------------------------------+

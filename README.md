@@ -1,23 +1,23 @@
 # Personal Portfolio & Agent-Ready Web Platform
 
-> Official repository of [Kartikey Sharma (@kartikeysharmaks)](https://www.kartikeysharmaks.in) — Software Engineer (Full Stack Developer) & Travel Content Creator.
+> Official repository of [Kartikey Sharma (@kartikeysharmaks)](https://kartikeysharmaks.in) — Software Engineer (Full Stack Developer) & Travel Content Creator.
 
-Built with React 18, Node.js, and Sanity CMS. Optimized for accessibility, performance, and complete AI Agent Readiness ([Ora audit compliance](https://www.kartikeysharmaks.in/developers/)).
+Built with React 18, Node.js, and Sanity CMS. Optimized for accessibility, performance, and complete AI Agent Readiness ([Ora audit compliance](https://kartikeysharmaks.in/developers)).
 
 ## Live Website
-**[https://www.kartikeysharmaks.in](https://www.kartikeysharmaks.in)**
+**[https://kartikeysharmaks.in](https://kartikeysharmaks.in)**
 
 ---
 
 ## Agent & Developer Endpoints
 
-- **Canonical URL**: `https://www.kartikeysharmaks.in/`
-- **Markdown Content Negotiation**: `curl -s -H "Accept: text/markdown" https://www.kartikeysharmaks.in/` (acceptmarkdown.com compliant)
-- **LLM Summary**: `https://www.kartikeysharmaks.in/llms.txt`
-- **Agent Instructions**: `https://www.kartikeysharmaks.in/agent-instructions.txt`
-- **Developer Portal & Sandbox**: `https://www.kartikeysharmaks.in/developers/`
-- **Machine-Readable Profile**: `https://www.kartikeysharmaks.in/api/profile.json`
-- **XML Sitemap**: `https://www.kartikeysharmaks.in/sitemap.xml`
+- **Canonical URL**: `https://kartikeysharmaks.in/`
+- **Markdown Content Negotiation**: `curl -s -H "Accept: text/markdown" https://kartikeysharmaks.in/` (acceptmarkdown.com compliant)
+- **LLM Summary**: `https://kartikeysharmaks.in/llms.txt`
+- **Agent Instructions**: `https://kartikeysharmaks.in/agent-instructions.txt`
+- **Developer Portal & Sandbox**: `https://kartikeysharmaks.in/developers`
+- **Machine-Readable Profile**: `https://kartikeysharmaks.in/api/profile.json`
+- **XML Sitemap**: `https://kartikeysharmaks.in/sitemap.xml`
 
 ---
 

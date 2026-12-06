@@ -17,7 +17,7 @@ assert.ok(fs.existsSync(path.join(publicDir, "404.html")), "404.html must exist 
 assert.match(notFoundHtml, /# 404 Not Found/, "404 response must include markdown body for agents");
 assert.match(notFoundHtml, /sitemap\.xml/, "404 page must link to sitemap.xml");
 assert.match(notFoundHtml, /llms\.txt/, "404 page must link to llms.txt");
-assert.match(notFoundHtml, /developers\//, "404 page must point agents to developer portal");
+assert.match(notFoundHtml, /\/developers\b/, "404 page must point agents to developer portal");
 
 // Verify markdown error explanation is at least 20 chars
 const markdownBlock = notFoundHtml.match(/# 404 Not Found[\s\S]+?<\/code>/);
@@ -46,10 +46,12 @@ const openApiJsonPath = path.join(publicDir, "openapi.json");
 assert.ok(fs.existsSync(openApiJsonPath), "openapi.json must exist in public directory");
 const openApi = JSON.parse(fs.readFileSync(openApiJsonPath, "utf8"));
 assert.match(openApi.openapi, /^3\./, "OpenAPI version must be 3.x");
-assert.ok(openApi.paths["/api/profile"], "OpenAPI must define /api/profile");
-assert.ok(openApi.paths["/api/skills"], "OpenAPI must define /api/skills");
-assert.ok(openApi.paths["/api/projects"], "OpenAPI must define /api/projects");
-assert.ok(openApi.paths["/api/contact"], "OpenAPI must define /api/contact");
+for (const resource of ["profile", "skills", "projects", "contact", "travel"]) {
+  const endpoint = `/api/${resource}.json`;
+  assert.ok(openApi.paths[endpoint], `OpenAPI must define ${endpoint}`);
+  assert.doesNotThrow(() => JSON.parse(read(endpoint.slice(1))));
+}
+assert.deepEqual(JSON.parse(read("api/openapi.json")), openApi);
 assert.ok(fs.existsSync(path.join(publicDir, "api", "openapi.yaml")), "api/openapi.yaml must exist");
 console.log("✓ Criterion 2 passed: OpenAPI 3.1.0 specification published at /openapi.json & /api/openapi.yaml.");
 
@@ -98,7 +100,20 @@ console.log("✓ Criterion 5 passed: Accept: text/markdown, Content-Type, and Va
 // 6. Brand Name Discoverability & Canonical Setup (Recommended)
 // -------------------------------------------------------------
 assert.match(homepage, /<title>[\s\S]*Kartikey Sharma Portfolio/i, "Title must lead with Kartikey Sharma Portfolio");
-assert.match(homepage, /<link rel="canonical" href="https:\/\/www\.kartikeysharmaks\.in\/"/);
+const origin = "https://kartikeysharmaks.in";
+assert.ok(homepage.includes(`<link rel="canonical" href="${origin}/"`));
+assert.equal(vercel.trailingSlash, false);
+assert.ok(read("robots.txt").includes(`Sitemap: ${origin}/sitemap.xml`));
+for (const [, url] of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  assert.equal(new URL(url).origin, origin);
+  const route = new URL(url).pathname;
+  assert.ok(route === "/" || !route.endsWith("/"));
+  assert.ok(read(`${route.slice(1)}${route === "/" ? "" : "/"}index.html`)
+    .includes(`<link rel="canonical" href="${url}"`));
+}
+assert.match(read("llms.txt"), /College of Engineering Roorkee/);
+assert.doesNotMatch(read("llms.txt"), /Graphic Era/i);
+assert.equal(JSON.parse(read("api/profile.json")).education.institution, "College of Engineering Roorkee");
 assert.match(homepage, /<meta name="author" content="Kartikey Sharma"/);
 assert.match(homepage, /alternateName.*kartikeysharmaks/);
 assert.match(homepage, /sameAs/);

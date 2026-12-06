@@ -46,7 +46,7 @@ kartikeysharmaks --version
 ```
 
 ## Links
-- **Website**: [https://www.kartikeysharmaks.in/](https://www.kartikeysharmaks.in/)
-- **Developer Portal**: [https://www.kartikeysharmaks.in/developers/](https://www.kartikeysharmaks.in/developers/)
-- **LLMs Index**: [https://www.kartikeysharmaks.in/llms.txt](https://www.kartikeysharmaks.in/llms.txt)
+- **Website**: [https://kartikeysharmaks.in/](https://kartikeysharmaks.in/)
+- **Developer Portal**: [https://kartikeysharmaks.in/developers/](https://kartikeysharmaks.in/developers)
+- **LLMs Index**: [https://kartikeysharmaks.in/llms.txt](https://kartikeysharmaks.in/llms.txt)
 - **Email**: [kartikeysharma1616@gmail.com](mailto:kartikeysharma1616@gmail.com)

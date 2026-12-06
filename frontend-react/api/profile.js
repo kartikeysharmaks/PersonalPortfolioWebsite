@@ -12,7 +12,7 @@ export default function handler(req, res) {
         code: "method_not_allowed",
         message: `HTTP method ${req.method} is not supported. Use GET.`,
         status: 405,
-        resolution: "Send a GET request to this endpoint as documented in https://www.kartikeysharmaks.in/openapi.json.",
+        resolution: "Send a GET request to this endpoint as documented in https://kartikeysharmaks.in/openapi.json.",
       },
     });
   }
@@ -30,9 +30,14 @@ export default function handler(req, res) {
     name: "Kartikey Sharma",
     handle: "@kartikeysharmaks",
     title: "Software Engineer & Travel Content Creator",
-    website: "https://www.kartikeysharmaks.in/",
+    website: "https://kartikeysharmaks.in/",
     email: "kartikeysharma1616@gmail.com",
     location: "Haridwar, Uttarakhand, India",
+    education: {
+      degree: "B.Tech in Computer Science and Engineering",
+      institution: "College of Engineering Roorkee",
+      affiliated_university: "Uttarakhand Technical University, Dehradun",
+    },
     skills: {
       languages: ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3/SCSS", "SQL"],
       frontend: ["React.js", "Next.js", "React Native", "Tailwind CSS"],

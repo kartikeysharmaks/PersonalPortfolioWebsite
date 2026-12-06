@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.kartikeysharmaks.in/sitemap.xml
+Sitemap: https://kartikeysharmaks.in/sitemap.xml

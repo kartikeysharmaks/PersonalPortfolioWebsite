@@ -17,7 +17,7 @@
       content="Official portfolio of Kartikey Sharma (@kartikeysharmaks), a Software Engineer, Full Stack Developer and Travel Content Creator from Haridwar, Uttarakhand, India. Building responsive web applications, APIs, and modern user interfaces."
     />
     <meta name="author" content="Kartikey Sharma" />
-    <link rel="canonical" href="https://www.kartikeysharmaks.in/" />
+    <link rel="canonical" href="https://kartikeysharmaks.in/" />
 
     <script type="application/ld+json">
       {
@@ -25,11 +25,16 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "https://www.kartikeysharmaks.in/#person",
+            "@id": "https://kartikeysharmaks.in/#person",
             "name": "Kartikey Sharma",
             "alternateName": ["kartikeysharmaks", "@kartikeysharmaks", "Kartikey Sharma KS"],
-            "url": "https://www.kartikeysharmaks.in/",
+            "url": "https://kartikeysharmaks.in/",
             "jobTitle": "Software Engineer",
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "College of Engineering Roorkee", "url": "https://coer.ac.in/" },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "B.Tech in Computer Science and Engineering"
+            },
             "description": "Official portfolio of Kartikey Sharma (@kartikeysharmaks), a Software Engineer, Full Stack Developer and Travel Content Creator from Haridwar, Uttarakhand, India.",
             "email": "kartikeysharma1616@gmail.com",
             "sameAs": [
@@ -44,9 +49,9 @@
           },
           {
             "@type": "Organization",
-            "@id": "https://www.kartikeysharmaks.in/#organization",
+            "@id": "https://kartikeysharmaks.in/#organization",
             "name": "Kartikey Sharma",
-            "url": "https://www.kartikeysharmaks.in/",
+            "url": "https://kartikeysharmaks.in/",
             "email": "kartikeysharma1616@gmail.com",
             "address": {
               "@type": "PostalAddress",
@@ -73,19 +78,19 @@
           },
           {
             "@type": "WebSite",
-            "@id": "https://www.kartikeysharmaks.in/#website",
-            "url": "https://www.kartikeysharmaks.in/",
+            "@id": "https://kartikeysharmaks.in/#website",
+            "url": "https://kartikeysharmaks.in/",
             "name": "Kartikey Sharma Portfolio (@kartikeysharmaks)",
-            "publisher": { "@id": "https://www.kartikeysharmaks.in/#person" }
+            "publisher": { "@id": "https://kartikeysharmaks.in/#person" }
           },
           {
             "@type": "ProfilePage",
-            "@id": "https://www.kartikeysharmaks.in/#webpage",
-            "url": "https://www.kartikeysharmaks.in/",
+            "@id": "https://kartikeysharmaks.in/#webpage",
+            "url": "https://kartikeysharmaks.in/",
             "name": "Kartikey Sharma Portfolio | Software Engineer & Full Stack Developer (@kartikeysharmaks)",
-            "isPartOf": { "@id": "https://www.kartikeysharmaks.in/#website" },
-            "mainEntity": { "@id": "https://www.kartikeysharmaks.in/#person" },
-            "about": { "@id": "https://www.kartikeysharmaks.in/#person" }
+            "isPartOf": { "@id": "https://kartikeysharmaks.in/#website" },
+            "mainEntity": { "@id": "https://kartikeysharmaks.in/#person" },
+            "about": { "@id": "https://kartikeysharmaks.in/#person" }
           }
         ]
       }
@@ -93,7 +98,7 @@
     <meta property="og:site_name" content="Kartikey Sharma Portfolio" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://www.kartikeysharmaks.in/" />
+    <meta property="og:url" content="https://kartikeysharmaks.in/" />
     <meta
       property="og:title"
       content="Kartikey Sharma Portfolio | Software Engineer &amp; Full Stack Developer (@kartikeysharmaks)"
@@ -104,11 +109,11 @@
     />
     <meta
       property="og:image"
-      content="https://www.kartikeysharmaks.in/og-image.png"
+      content="https://kartikeysharmaks.in/og-image.png"
     />
     <meta
       property="og:image:secure_url"
-      content="https://www.kartikeysharmaks.in/og-image.png"
+      content="https://kartikeysharmaks.in/og-image.png"
     />
     <meta
       property="og:image:alt"
@@ -126,7 +131,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.kartikeysharmaks.in/og-image.png"
+      content="https://kartikeysharmaks.in/og-image.png"
     />
     <meta
       name="twitter:image:alt"
@@ -154,22 +159,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
-    />
-    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
-      media="print"
-      onload="this.media = 'all'"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=optional"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
-      />
-    </noscript>
     <link rel="preconnect" href="https://cdn.sanity.io" crossorigin />
     <script>
       window.addEventListener("load", function () {
@@ -205,6 +197,8 @@
           Node.js, React Native, and Sanity CMS. He has delivered production client solutions,
           full-stack applications, and interactive digital products.
         </p>
+        <h2>Education</h2>
+        <p>Kartikey earned a B.Tech in Computer Science and Engineering from College of Engineering Roorkee, which was affiliated with Uttarakhand Technical University, Dehradun.</p>
         <h2>Technical Expertise</h2>
         <p>
           Primary engineering competencies include React.js, Next.js, TypeScript, JavaScript (ES6+),
@@ -225,7 +219,7 @@
         <h2>API &amp; Machine-Readable Resources</h2>
         <p>
           OpenAPI Specification: <a href="/openapi.json">/openapi.json</a>.
-          Developer Portal: <a href="/developers/">/developers/</a>.
+          Developer Portal: <a href="/developers">/developers</a>.
           LLM Index: <a href="/llms.txt">/llms.txt</a>.
           Agent Instructions: <a href="/agent-instructions.txt">/agent-instructions.txt</a>.
           Profile JSON: <a href="/api/profile.json">/api/profile.json</a>.

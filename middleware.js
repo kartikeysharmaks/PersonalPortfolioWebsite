@@ -1,5 +1,5 @@
 // Vercel Edge Middleware for Content Negotiation, OpenAPI, and Agent 404s
-// https://www.kartikeysharmaks.in/
+// https://kartikeysharmaks.in/
 
 export const config = {
   matcher: ['/:path*'],
@@ -7,16 +7,16 @@ export const config = {
 
 const MARKDOWN_404 = `# 404 Not Found
 
-The requested resource does not exist on https://www.kartikeysharmaks.in.
+The requested resource does not exist on https://kartikeysharmaks.in.
 
 Please refer to the following available resources:
-- LLM Index: https://www.kartikeysharmaks.in/llms.txt
-- OpenAPI Spec: https://www.kartikeysharmaks.in/openapi.json
-- Agent Instructions: https://www.kartikeysharmaks.in/agent-instructions.txt
-- Developer Portal: https://www.kartikeysharmaks.in/developers/
-- Sitemap: https://www.kartikeysharmaks.in/sitemap.xml
-- About: https://www.kartikeysharmaks.in/about/
-- Contact: https://www.kartikeysharmaks.in/contact/
+- LLM Index: https://kartikeysharmaks.in/llms.txt
+- OpenAPI Spec: https://kartikeysharmaks.in/openapi.json
+- Agent Instructions: https://kartikeysharmaks.in/agent-instructions.txt
+- Developer Portal: https://kartikeysharmaks.in/developers
+- Sitemap: https://kartikeysharmaks.in/sitemap.xml
+- About: https://kartikeysharmaks.in/about
+- Contact: https://kartikeysharmaks.in/contact
 `;
 
 const JSON_404 = JSON.stringify(
@@ -25,7 +25,7 @@ const JSON_404 = JSON.stringify(
       code: "not_found",
       message: "The requested API endpoint was not found on this server.",
       status: 404,
-      resolution: "Check the OpenAPI specification at https://www.kartikeysharmaks.in/openapi.json or consult https://www.kartikeysharmaks.in/developers/.",
+      resolution: "Check the OpenAPI specification at https://kartikeysharmaks.in/openapi.json or consult https://kartikeysharmaks.in/developers.",
     },
   },
   null,
@@ -36,19 +36,19 @@ const KNOWN_PATHS = new Set([
   '/',
   '/index.html',
   '/about',
-  '/about/',
+  '/about',
   '/contact',
-  '/contact/',
+  '/contact',
   '/privacy',
-  '/privacy/',
+  '/privacy',
   '/developers',
-  '/developers/',
+  '/developers',
   '/blog',
-  '/blog/',
+  '/blog',
   '/blog/building-accessible-react-interfaces',
-  '/blog/building-accessible-react-interfaces/',
+  '/blog/building-accessible-react-interfaces',
   '/blog/travel-notes-from-uttarakhand',
-  '/blog/travel-notes-from-uttarakhand/',
+  '/blog/travel-notes-from-uttarakhand',
   '/llms.txt',
   '/agent-instructions.txt',
   '/openapi.json',
@@ -62,6 +62,7 @@ const KNOWN_PATHS = new Set([
   '/sitemap.xml',
   '/robots.txt',
   '/manifest.json',
+  '/404',
   '/404.html',
   '/agent-pages.css',
 ]);
@@ -92,24 +93,6 @@ export default async function middleware(request) {
     return Response.redirect(new URL('/llms.txt', request.url), 307);
   }
 
-  if (pathname === '/openapi.json') {
-    try {
-      const specUrl = new URL('/openapi.json', request.url);
-      const res = await fetch(specUrl);
-      if (res.ok) {
-        const text = await res.text();
-        return new Response(text, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json; charset=utf-8',
-            'Access-Control-Allow-Origin': '*',
-            'Vary': 'Accept, Accept-Encoding',
-          },
-        });
-      }
-    } catch (_) {}
-  }
-
   const isStatic =
     pathname.startsWith('/static/') ||
     pathname.endsWith('.png') ||
@@ -122,7 +105,7 @@ export default async function middleware(request) {
     pathname.endsWith('.json') ||
     pathname.endsWith('.yaml');
 
-  const isKnown = KNOWN_PATHS.has(pathname) || isStatic;
+  const isKnown = KNOWN_PATHS.has(pathname) || (!pathname.startsWith('/api/') && isStatic);
 
   if (!isKnown) {
     if (pathname.startsWith('/api/') || wantsJson) {

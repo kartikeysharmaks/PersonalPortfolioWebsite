@@ -4,7 +4,7 @@
       "title": "Personal Portfolio & Agent Platform",
       "description": "Retro-brutalist personal portfolio website and AI-ready platform built with React 18, Node.js, and Sanity CMS.",
       "technologies": ["React.js", "Node.js", "Sanity CMS", "Tailwind CSS", "Vercel"],
-      "projectUrl": "https://www.kartikeysharmaks.in/",
+      "projectUrl": "https://kartikeysharmaks.in/",
       "codeUrl": "https://github.com/kartikeysharmaks/PersonalPortfolioWebsite"
     },
     {

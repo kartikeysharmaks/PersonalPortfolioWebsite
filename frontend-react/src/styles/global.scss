@@ -365,7 +365,7 @@ main {
 
   &--red {
     background: var(--red);
-    color: var(--white);
+    color: var(--black);
   }
   &--white {
     background: var(--white);
@@ -561,17 +561,6 @@ main {
   }
 }
 
-@keyframes heroVisualIn {
-  from {
-    opacity: 0;
-    transform: translateX(48px) rotate(2deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) rotate(0deg);
-  }
-}
-
 @keyframes heroStickerSpin {
   0%, 100% {
     transform: rotate(-4deg);
@@ -584,11 +573,6 @@ main {
 .animate-hero-fade-up {
   opacity: 0;
   animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-hero-visual {
-  opacity: 0;
-  animation: heroVisualIn 0.8s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-hero-sticker {

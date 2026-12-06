@@ -3,7 +3,12 @@
   "name": "Kartikey Sharma",
   "handle": "@kartikeysharmaks",
   "title": "Software Engineer & Travel Content Creator",
-  "canonical_url": "https://www.kartikeysharmaks.in/",
+  "canonical_url": "https://kartikeysharmaks.in/",
+  "education": {
+    "degree": "B.Tech in Computer Science and Engineering",
+    "institution": "College of Engineering Roorkee",
+    "affiliated_university": "Uttarakhand Technical University, Dehradun"
+  },
   "location": {
     "city": "Haridwar",
     "state": "Uttarakhand",
@@ -35,10 +40,10 @@
     "media": ["Photography", "Cinematography", "Travel Guides"]
   },
   "agent_resources": {
-    "llms_txt": "https://www.kartikeysharmaks.in/llms.txt",
-    "agent_instructions": "https://www.kartikeysharmaks.in/agent-instructions.txt",
-    "sitemap": "https://www.kartikeysharmaks.in/sitemap.xml",
-    "developers": "https://www.kartikeysharmaks.in/developers/",
+    "llms_txt": "https://kartikeysharmaks.in/llms.txt",
+    "agent_instructions": "https://kartikeysharmaks.in/agent-instructions.txt",
+    "sitemap": "https://kartikeysharmaks.in/sitemap.xml",
+    "developers": "https://kartikeysharmaks.in/developers",
     "cli": "npx kartikeysharmaks"
   }
 }

@@ -1,17 +1,6 @@
 @import "../../styles/breakpoints";
 
 .education {
-  &__cms-hint {
-    margin-bottom: var(--space-6);
-    padding: var(--space-3) var(--space-4);
-    border: var(--border);
-    background: var(--white);
-    box-shadow: var(--shadow-sm);
-    font-size: var(--text-xs);
-    max-width: 52ch;
-    line-height: var(--leading-relaxed);
-  }
-
   &__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

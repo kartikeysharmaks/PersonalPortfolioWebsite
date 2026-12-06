@@ -2,8 +2,13 @@
   "name": "Kartikey Sharma",
   "handle": "@kartikeysharmaks",
   "title": "Software Engineer & Travel Content Creator",
+  "education": {
+    "degree": "B.Tech in Computer Science and Engineering",
+    "institution": "College of Engineering Roorkee",
+    "affiliated_university": "Uttarakhand Technical University, Dehradun"
+  },
   "location": "Haridwar, Uttarakhand, India",
-  "website": "https://www.kartikeysharmaks.in/",
+  "website": "https://kartikeysharmaks.in/",
   "email": "kartikeysharma1616@gmail.com",
   "bio": "Software Engineer and Full Stack Developer based in Haridwar, Uttarakhand, India. Builds responsive web applications, APIs, mobile experiences, and digital products using React.js, TypeScript, Node.js, Next.js, and Sanity CMS. Documenting destinations across Uttarakhand and India.",
   "skills": {
@@ -27,9 +32,9 @@
     "topics": ["Travel Photography", "Place-based Documentaries", "Slow Travel Field Notes"]
   },
   "resources": {
-    "llms": "https://www.kartikeysharmaks.in/llms.txt",
-    "agent_instructions": "https://www.kartikeysharmaks.in/agent-instructions.txt",
-    "developer_portal": "https://www.kartikeysharmaks.in/developers/",
-    "sitemap": "https://www.kartikeysharmaks.in/sitemap.xml"
+    "llms": "https://kartikeysharmaks.in/llms.txt",
+    "agent_instructions": "https://kartikeysharmaks.in/agent-instructions.txt",
+    "developer_portal": "https://kartikeysharmaks.in/developers",
+    "sitemap": "https://kartikeysharmaks.in/sitemap.xml"
   }
 }

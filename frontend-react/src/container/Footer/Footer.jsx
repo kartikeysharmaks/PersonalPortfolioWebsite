@@ -295,10 +295,16 @@ function Footer() {
             </div>
           </div>
 
-          <p className="mono site-footer__copy">
-            © {new Date().getFullYear()} Kartikey Sharma (@kartikeysharmaks) —
-            All rights reserved.
-          </p>
+          <div className="mono site-footer__meta">
+            <nav className="site-footer__links" aria-label="Portfolio pages">
+              <a href="/about">About</a>
+              <a href="/contact">Contact</a>
+              <a href="/blog">Blog</a>
+              <a href="/developers">Developers</a>
+              <a href="/privacy">Privacy</a>
+            </nav>
+            <p>© {new Date().getFullYear()} Kartikey Sharma</p>
+          </div>
         </div>
       </footer>
     </>

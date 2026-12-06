@@ -11,7 +11,7 @@ export default function handler(req, res) {
         code: "not_found",
         message: "The requested API endpoint was not found on this server.",
         status: 404,
-        resolution: "Consult the OpenAPI specification at https://www.kartikeysharmaks.in/openapi.json or visit https://www.kartikeysharmaks.in/developers/ for valid endpoints.",
+        resolution: "Consult the OpenAPI specification at https://kartikeysharmaks.in/openapi.json or visit https://kartikeysharmaks.in/developers for valid endpoints.",
       },
     });
   }
@@ -19,15 +19,15 @@ export default function handler(req, res) {
   res.setHeader("Content-Type", "text/markdown; charset=utf-8");
   return res.status(404).send(`# 404 Not Found
 
-The requested resource does not exist on https://www.kartikeysharmaks.in.
+The requested resource does not exist on https://kartikeysharmaks.in.
 
 Please refer to the following available resources:
-- LLM Index: https://www.kartikeysharmaks.in/llms.txt
-- OpenAPI Spec: https://www.kartikeysharmaks.in/openapi.json
-- Agent Instructions: https://www.kartikeysharmaks.in/agent-instructions.txt
-- Developer Portal: https://www.kartikeysharmaks.in/developers/
-- Sitemap: https://www.kartikeysharmaks.in/sitemap.xml
-- About: https://www.kartikeysharmaks.in/about/
-- Contact: https://www.kartikeysharmaks.in/contact/
+- LLM Index: https://kartikeysharmaks.in/llms.txt
+- OpenAPI Spec: https://kartikeysharmaks.in/openapi.json
+- Agent Instructions: https://kartikeysharmaks.in/agent-instructions.txt
+- Developer Portal: https://kartikeysharmaks.in/developers
+- Sitemap: https://kartikeysharmaks.in/sitemap.xml
+- About: https://kartikeysharmaks.in/about
+- Contact: https://kartikeysharmaks.in/contact
 `);
 }
