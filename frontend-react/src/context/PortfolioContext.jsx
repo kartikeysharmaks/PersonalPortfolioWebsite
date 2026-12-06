@@ -8,12 +8,13 @@ import { fetchPortfolioData, readPortfolioCache } from "../lib/sanity";
 
 const PortfolioContext = createContext(null);
 
-export function PortfolioProvider({ children }) {
-  const [portfolio, setPortfolio] = useState(() => readPortfolioCache());
-  const [loading, setLoading] = useState(!readPortfolioCache());
+export function PortfolioProvider({ children, initialPortfolio, refresh = true }) {
+  const [portfolio, setPortfolio] = useState(() => initialPortfolio ?? readPortfolioCache());
+  const [loading, setLoading] = useState(!portfolio);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (!refresh) return undefined;
     let cancelled = false;
 
     (async () => {
@@ -36,7 +37,7 @@ export function PortfolioProvider({ children }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [refresh]);
 
   return (
     <PortfolioContext.Provider value={{ portfolio, loading, error }}>

@@ -31,6 +31,7 @@ $bp-xl: 1280px;
   --black: #0a0a0a;
   --white: #ffffff;
   --red: #ff2e2e;
+  --red-button: #dc2424;
   --blue: #0055ff;
   --yellow: #ffcc00;
   --green: #00c896;
@@ -109,6 +110,11 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--nav-h) + var(--space-4));
   overflow-x: clip;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 #root {
@@ -180,6 +186,13 @@ main {
   flex-direction: column;
   overflow-x: clip;
   width: 100%;
+}
+
+.projects,
+.work,
+.skills {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 100vh;
 }
 
 // ─── Layout ──────────────────────────────────────────────────
@@ -364,8 +377,8 @@ main {
   }
 
   &--red {
-    background: var(--red);
-    color: var(--black);
+    background: var(--red-button);
+    color: var(--white);
   }
   &--white {
     background: var(--white);
@@ -519,10 +532,6 @@ main {
   }
 }
 
-.section-fallback {
-  min-height: 40vh;
-}
-
 .section--dark {
   background: var(--black);
   color: var(--white);
@@ -561,6 +570,15 @@ main {
   }
 }
 
+@keyframes heroVisualIn {
+  from {
+    transform: translateX(48px) rotate(2deg);
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
 @keyframes heroStickerSpin {
   0%, 100% {
     transform: rotate(-4deg);
@@ -573,6 +591,10 @@ main {
 .animate-hero-fade-up {
   opacity: 0;
   animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-visual {
+  animation: heroVisualIn 0.8s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-sticker {

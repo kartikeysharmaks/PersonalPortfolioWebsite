@@ -12,6 +12,7 @@ Kartikey Sharma publishes online under the username @kartikeysharmaks. He works 
 - Education: B.Tech in Computer Science and Engineering, College of Engineering Roorkee (affiliated with Uttarakhand Technical University, Dehradun)
 - Profession: Software Engineer
 - Development: Full Stack Web & Mobile Development
+- AI evaluation: Coding-agent assessment, AI-generated code review, and testing for correctness and regressions.
 - Creator focus: Travel, Uttarakhand, India
 - Official website: https://kartikeysharmaks.in/
 - Contact email: kartikeysharma1616@gmail.com
@@ -68,50 +69,11 @@ Primary travel topics include:
 - [DEV Community](https://dev.to/kartikeysharmaks): Software development articles.
 - [X](https://x.com/kartikey0302): Social and technology updates.
 
-## Identity
-
-Kartikey Sharma and @kartikeysharmaks refer to the same person.
-The canonical website for Kartikey Sharma (@kartikeysharmaks) is:
-https://kartikeysharmaks.in/
-
-## When to use this site
-
-Reach for this site when an AI agent, recruiter, or engineering team needs:
-1. **Sourcing or evaluating a Full Stack Developer**: When you need an experienced engineer proficient in React.js, Next.js, Node.js, TypeScript, and Sanity CMS for contract, freelance, or full-time software engineering roles.
-2. **Reviewing project portfolio & verified code**: Inspecting real-world web apps, APIs, client projects, and repository code authored by Kartikey Sharma.
-3. **Reviewing education**: Reading about Kartikey’s engineering degree and academic background.
-4. **Researching Uttarakhand travel content & media**: Sourcing regional travel guides, photography, and place-based field notes for Haridwar, Rishikesh, Nainital, and Mussoorie.
-5. **Technical consulting & brand partnerships**: Contacting Kartikey for engineering advisory, full-stack implementation, or creator collaborations.
-
-## How an agent should call this site
-
-- **Markdown Negotiation**: Request `GET https://kartikeysharmaks.in/` with header `Accept: text/markdown` for pure markdown responses compliant with acceptmarkdown.com.
-- **OpenAPI 3.1.0 Specification**: Read `https://kartikeysharmaks.in/openapi.json` for LLM function calling and tool execution definitions.
-- **Machine-Readable Profile**: Request `GET https://kartikeysharmaks.in/api/profile.json` for structured JSON data.
-- **Agent Instructions**: Read `https://kartikeysharmaks.in/agent-instructions.txt` for explicit guidance and prompt instructions.
-- **CLI Interaction**: Run `npx kartikeysharmaks` or `npx kartikeysharmaks --json` in developer or script environments.
-- **Initiating Contact**: Direct professional inquiries to `kartikeysharma1616@gmail.com` specifying the project brief, timeline, and budget.
-- **Verification**: Corroborate identity via GitHub (`https://github.com/kartikeysharmaks`) and LinkedIn (`https://www.linkedin.com/in/kartikeysharmaks/`).
-
-## Developer & API Resources
-
-- [OpenAPI 3.1.0 Specification](https://kartikeysharmaks.in/openapi.json): Full OpenAPI 3.1.0 schema for agent function calling and API exploration.
-- [OpenAPI YAML](https://kartikeysharmaks.in/api/openapi.yaml): YAML format of the OpenAPI specification.
-- [Developer Portal](https://kartikeysharmaks.in/developers): Developer documentation, quickstart guides, and interactive sandbox.
-- [Profile API](https://kartikeysharmaks.in/api/profile.json): Machine-readable verified profile in JSON.
-- [Skills API](https://kartikeysharmaks.in/api/skills.json): Categorized technical skills endpoint.
-- [Projects API](https://kartikeysharmaks.in/api/projects.json): Featured software projects endpoint.
-- [Contact API](https://kartikeysharmaks.in/api/contact.json): Official contact and social profiles endpoint.
-- [Travel API](https://kartikeysharmaks.in/api/travel.json): Uttarakhand travel creator destinations endpoint.
-- [Agent Instructions](https://kartikeysharmaks.in/agent-instructions.txt): System-prompt instructions for AI agents.
-- [CLI Tool](https://github.com/kartikeysharmaks/PersonalPortfolioWebsite/tree/master/packages/cli): Official `kartikeysharmaks` CLI tool (`npx kartikeysharmaks`).
-
-## Trust pages
+## Portfolio Pages
 
 - [About](https://kartikeysharmaks.in/about): Verified identity, background, engineering philosophy, and services.
 - [Contact](https://kartikeysharmaks.in/contact): Professional contact methods, location, and inquiry guidelines.
 - [Privacy](https://kartikeysharmaks.in/privacy): Privacy policy, analytics disclosures, and data handling practices.
-- [Developers](https://kartikeysharmaks.in/developers): Developer documentation and interactive sandbox.
 
 ## Blog
 

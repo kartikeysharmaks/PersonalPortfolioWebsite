@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { BrutalButton } from "../ui/BrutalButton";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import "./Navbar.scss";
@@ -11,15 +11,14 @@ const LINKS = [
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
+const SECTION_IDS = ["home", ...LINKS.map(({ id }) => id), "testimonials"];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const activeSection = useActiveSection([
-    "home",
-    ...LINKS.map((l) => l.id),
-    "testimonials",
-  ]);
+  const activeSection = useActiveSection(SECTION_IDS);
+  const menuButton = useRef(null);
+  const mobileNav = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,6 +31,19 @@ function Navbar() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    mobileNav.current?.querySelector("a")?.focus();
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
   const isActive = (id) =>
@@ -55,7 +67,7 @@ function Navbar() {
                 key={id}
                 href={`#${id}`}
                 className={`nav__link ${isActive(id) ? "nav__link--active" : ""}`}
-                aria-current={isActive(id) ? "page" : undefined}
+                aria-current={activeSection === id ? "location" : undefined}
               >
                 {label}
               </a>
@@ -67,11 +79,12 @@ function Navbar() {
           </BrutalButton>
 
           <button
+            ref={menuButton}
             type="button"
             className="nav__burger"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls={open ? "mobile-nav" : undefined}
             onClick={() => setOpen((v) => !v)}
           >
             <span />
@@ -87,6 +100,7 @@ function Navbar() {
           role="presentation"
         >
           <nav
+            ref={mobileNav}
             id="mobile-nav"
             className="nav__mobile-panel"
             aria-label="Mobile"

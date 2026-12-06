@@ -1,78 +1,29 @@
-# Personal Portfolio & Agent-Ready Web Platform
+# Kartikey Sharma Portfolio
 
-> Official repository of [Kartikey Sharma (@kartikeysharmaks)](https://kartikeysharmaks.in) — Software Engineer (Full Stack Developer) & Travel Content Creator.
+Personal portfolio of Kartikey Sharma, a software engineer and travel content creator. [Visit the portfolio](https://kartikeysharmaks.in/)
 
-Built with React 18, Node.js, and Sanity CMS. Optimized for accessibility, performance, and complete AI Agent Readiness ([Ora audit compliance](https://kartikeysharmaks.in/developers)).
+- `frontend-react/` contains the React homepage, server-rendered blog, static public pages, and Vercel routing configuration.
+- `backend-sanity/` contains Sanity Studio and the content schemas.
 
-## Live Website
-**[https://kartikeysharmaks.in](https://kartikeysharmaks.in)**
+## Local development
 
----
-
-## Agent & Developer Endpoints
-
-- **Canonical URL**: `https://kartikeysharmaks.in/`
-- **Markdown Content Negotiation**: `curl -s -H "Accept: text/markdown" https://kartikeysharmaks.in/` (acceptmarkdown.com compliant)
-- **LLM Summary**: `https://kartikeysharmaks.in/llms.txt`
-- **Agent Instructions**: `https://kartikeysharmaks.in/agent-instructions.txt`
-- **Developer Portal & Sandbox**: `https://kartikeysharmaks.in/developers`
-- **Machine-Readable Profile**: `https://kartikeysharmaks.in/api/profile.json`
-- **XML Sitemap**: `https://kartikeysharmaks.in/sitemap.xml`
-
----
-
-## Official CLI Tool
-
-Run instantly via `npx` (no installation required):
-
-```bash
-npx kartikeysharmaks
-```
-
-### CLI Flags:
-```bash
-npx kartikeysharmaks --json       # Output machine-readable JSON
-npx kartikeysharmaks --markdown   # Output clean markdown
-npx kartikeysharmaks --skills     # List technical skills
-npx kartikeysharmaks --projects   # List software projects
-npx kartikeysharmaks --contact    # Display verified contact channels
-npx kartikeysharmaks --travel     # Display travel creator media & regions
-```
-
-To install globally:
-```bash
-npm install -g kartikeysharmaks
-```
-
----
-
-## Project Structure
-
-```text
-Personalportfolio/
-├── frontend-react/         # React SPA frontend & static SSG public pages
-│   ├── public/             # Trust pages (about, contact, privacy), 404.html, llms.txt, API
-│   ├── src/                # React 18 components, context, and Sanity client
-│   ├── tests/              # Agent readiness validation test suite
-│   └── vercel.json         # Routing, cleanUrls, Vary headers, and markdown negotiation
-├── backend-sanity/         # Sanity CMS Studio schema and configuration
-└── packages/
-    └── cli/                # Official 'kartikeysharmaks' CLI package
-```
-
----
-
-## Testing & Verification
-
-Run the comprehensive agent-readiness audit suite:
-
-```bash
+```sh
 cd frontend-react
-npm run test:agent
+npm ci
+npm start
 ```
 
-Build the production bundle:
+Open [the local site](http://localhost:3000). The site loads Sanity content through its own server, so changing the local port does not require changing Sanity’s CORS list.
 
-```bash
-npm run build
-```
+The contact form uses a server-side `SANITY_WRITE_TOKEN` in both local and Vercel environments. Keep it out of variables prefixed with `REACT_APP_`.
+Existing deployments can use their legacy token during migration. The contact handler reads it server-side, and the React build clears the legacy browser-prefixed variable before bundling.
+
+Run `npm run test:portfolio` and `npm run test:blog` to check the public pages, metadata, and blog behavior. Run `npm run build` to bundle React and render the homepage to `build/index.html`. React hydrates that page and refreshes snapshots older than five minutes.
+
+Run `npm run preview` after the build to open the optimized site and its server routes at [localhost:4173](http://localhost:4173). Use that preview for Lighthouse.
+
+## Publishing blog posts
+
+Open **Blog posts** in Sanity Studio. Add a title, slug, category, summary, and content, then choose **Publish**. The four category pages live under `/blog/tech`, `/blog/travel`, `/blog/uttarakhand`, and `/blog/personal`. Drafts and future-dated posts stay off the public site. Once the site and Studio updates are deployed, publishing updates the listing, article, and sitemap without rebuilding the portfolio. Cached pages can take about a minute to refresh.
+
+The two existing articles remain available at their current URLs. Publish a Studio entry with the same slug to replace its archived version. Once both articles live in Studio, set `BLOG_LEGACY_FALLBACK=false` on Vercel if you want unpublishing to remove the archived versions too.

@@ -240,19 +240,23 @@
     gap: var(--space-3);
   }
 
-  &__meta {
+  &__copy {
     grid-column: 1 / -1;
     font-size: var(--text-xs);
     margin-top: var(--space-8);
     padding-top: var(--space-8);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     line-height: var(--leading-relaxed);
+
+    p {
+      opacity: 0.65;
+    }
   }
 
-  &__links {
+  &__pages {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-2) var(--space-5);
     margin-bottom: var(--space-3);
 
     a {

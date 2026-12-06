@@ -5,11 +5,23 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import { PortfolioProvider } from "./context/PortfolioContext";
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
+const root = document.getElementById("root");
+const snapshot = document.getElementById("portfolio-data");
+const MAX_SNAPSHOT_AGE = 5 * 60 * 1000;
+const { portfolio: initialPortfolio, renderedAt } = snapshot ? JSON.parse(snapshot.textContent) : {};
+const app = (
   <React.StrictMode>
-    <PortfolioProvider>
+    <PortfolioProvider
+      initialPortfolio={initialPortfolio}
+      refresh={!renderedAt || Date.now() - renderedAt >= MAX_SNAPSHOT_AGE}
+    >
       <App />
     </PortfolioProvider>
   </React.StrictMode>
 );
+
+if (snapshot) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

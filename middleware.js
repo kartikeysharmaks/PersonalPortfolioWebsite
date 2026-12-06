@@ -1,157 +1,76 @@
-// Vercel Edge Middleware for Content Negotiation, OpenAPI, and Agent 404s
-// https://kartikeysharmaks.in/
-
 export const config = {
-  matcher: ['/:path*'],
+  matcher: ["/:path*"],
 };
 
-const MARKDOWN_404 = `# 404 Not Found
-
-The requested resource does not exist on https://kartikeysharmaks.in.
-
-Please refer to the following available resources:
-- LLM Index: https://kartikeysharmaks.in/llms.txt
-- OpenAPI Spec: https://kartikeysharmaks.in/openapi.json
-- Agent Instructions: https://kartikeysharmaks.in/agent-instructions.txt
-- Developer Portal: https://kartikeysharmaks.in/developers
-- Sitemap: https://kartikeysharmaks.in/sitemap.xml
-- About: https://kartikeysharmaks.in/about
-- Contact: https://kartikeysharmaks.in/contact
-`;
-
-const JSON_404 = JSON.stringify(
-  {
-    error: {
-      code: "not_found",
-      message: "The requested API endpoint was not found on this server.",
-      status: 404,
-      resolution: "Check the OpenAPI specification at https://kartikeysharmaks.in/openapi.json or consult https://kartikeysharmaks.in/developers.",
-    },
-  },
-  null,
-  2
-);
-
-const KNOWN_PATHS = new Set([
-  '/',
-  '/index.html',
-  '/about',
-  '/about',
-  '/contact',
-  '/contact',
-  '/privacy',
-  '/privacy',
-  '/developers',
-  '/developers',
-  '/blog',
-  '/blog',
-  '/blog/building-accessible-react-interfaces',
-  '/blog/building-accessible-react-interfaces',
-  '/blog/travel-notes-from-uttarakhand',
-  '/blog/travel-notes-from-uttarakhand',
-  '/llms.txt',
-  '/agent-instructions.txt',
-  '/openapi.json',
-  '/api/openapi.json',
-  '/api/openapi.yaml',
-  '/api/profile.json',
-  '/api/skills.json',
-  '/api/projects.json',
-  '/api/contact.json',
-  '/api/travel.json',
-  '/sitemap.xml',
-  '/robots.txt',
-  '/manifest.json',
-  '/404',
-  '/404.html',
-  '/agent-pages.css',
+const PAGES = new Set([
+  "/",
+  "/index.html",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/404",
 ]);
+
+const VARY = "Accept, Accept-Encoding";
+const MARKDOWN = "text/markdown; charset=utf-8";
+const NOT_FOUND = "# 404 Not Found\n\nReturn to https://kartikeysharmaks.in/.\n";
 
 export default async function middleware(request) {
   const url = new URL(request.url);
-  const pathname = url.pathname;
-  const accept = request.headers.get('accept') || '';
-  const wantsMarkdown = accept.includes('text/markdown');
-  const wantsJson = accept.includes('application/json');
+  const { pathname } = url;
+  const page = pathname.replace(/\/$/, "") || "/";
+  const wantsMarkdown = request.headers.get("accept")?.includes("text/markdown");
 
-  if ((pathname === '/' || pathname === '/index.html') && wantsMarkdown) {
-    try {
-      const llmsUrl = new URL('/llms.txt', request.url);
-      const res = await fetch(llmsUrl);
-      if (res.ok) {
-        const text = await res.text();
-        return new Response(text, {
-          status: 200,
-          headers: {
-            'Content-Type': 'text/markdown; charset=utf-8',
-            'Vary': 'Accept, Accept-Encoding',
-          },
-        });
-      }
-    } catch (_) {}
-
-    return Response.redirect(new URL('/llms.txt', request.url), 307);
+  if (pathname === "/api/contact" && request.method === "POST") {
+    return;
   }
 
-  const isStatic =
-    pathname.startsWith('/static/') ||
-    pathname.endsWith('.png') ||
-    pathname.endsWith('.jpg') ||
-    pathname.endsWith('.webp') ||
-    pathname.endsWith('.jfif') ||
-    pathname.endsWith('.ico') ||
-    pathname.endsWith('.js') ||
-    pathname.endsWith('.css') ||
-    pathname.endsWith('.json') ||
-    pathname.endsWith('.yaml');
+  if (/^\/blog(?:\/[a-z0-9-]+)?\/index\.html$/.test(pathname)) {
+    url.pathname = pathname.slice(0, -"/index.html".length);
+    return Response.redirect(url, 308);
+  }
 
-  const isKnown = KNOWN_PATHS.has(pathname) || (!pathname.startsWith('/api/') && isStatic);
+  if (pathname === "/api/portfolio-content" || page === "/sitemap.xml" ||
+      page === "/blog" || /^\/blog\/[^/]+$/.test(page)) {
+    return;
+  }
 
-  if (!isKnown) {
-    if (pathname.startsWith('/api/') || wantsJson) {
-      return new Response(JSON_404, {
-        status: 404,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Access-Control-Allow-Origin': '*',
-          'Vary': 'Accept, Accept-Encoding',
-        },
-      });
-    }
-
-    if (wantsMarkdown) {
-      return new Response(MARKDOWN_404, {
-        status: 404,
-        headers: {
-          'Content-Type': 'text/markdown; charset=utf-8',
-          'Vary': 'Accept, Accept-Encoding',
-        },
-      });
-    }
-
+  if ((page === "/" || page === "/index.html") && wantsMarkdown) {
+    const summary = new URL("/llms.txt", request.url);
     try {
-      const notFoundUrl = new URL('/404.html', request.url);
-      const res = await fetch(notFoundUrl);
-      if (res.ok) {
-        const text = await res.text();
-        return new Response(text, {
+      const response = await fetch(summary);
+      if (response.ok) {
+        return new Response(response.body, {
+          headers: { "Content-Type": MARKDOWN, Vary: VARY },
+        });
+      }
+    } catch {
+      // The public Markdown URL remains available if the internal fetch fails.
+    }
+    return Response.redirect(summary, 307);
+  }
+
+  const isAsset = pathname.startsWith("/static/") ||
+    /\.(?:css|ico|jfif|jpe?g|js|json|png|txt|webp|xml)$/.test(pathname);
+  if (PAGES.has(page) || (page !== "/api" && !pathname.startsWith("/api/") && isAsset)) {
+    return;
+  }
+
+  if (!wantsMarkdown) {
+    try {
+      const response = await fetch(new URL("/404.html", request.url));
+      if (response.ok) {
+        return new Response(response.body, {
           status: 404,
-          headers: {
-            'Content-Type': 'text/html; charset=utf-8',
-            'Vary': 'Accept, Accept-Encoding',
-          },
+          headers: { "Content-Type": "text/html; charset=utf-8", Vary: VARY },
         });
       }
-    } catch (_) {}
-
-    return new Response(MARKDOWN_404, {
-      status: 404,
-      headers: {
-        'Content-Type': 'text/markdown; charset=utf-8',
-        'Vary': 'Accept, Accept-Encoding',
-      },
-    });
+    } catch {
+      // Keep the 404 status even if the HTML page cannot be fetched.
+    }
   }
-
-  return undefined;
+  return new Response(NOT_FOUND, {
+    status: 404,
+    headers: { "Content-Type": MARKDOWN, Vary: VARY },
+  });
 }

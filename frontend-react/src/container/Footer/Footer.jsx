@@ -12,7 +12,6 @@ import {
 import { BsTwitter } from "react-icons/bs";
 import { HiPaperAirplane } from "react-icons/hi";
 
-import { writeClient } from "../../lib/sanity";
 import { BrutalButton } from "../../components/ui/BrutalButton";
 
 import "./Footer.scss";
@@ -71,6 +70,7 @@ function Footer() {
 
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -87,12 +87,18 @@ function Footer() {
     if (loading) return;
 
     setLoading(true);
+    setSendFailed(false);
 
     try {
-      await writeClient.create({
-        _type: "contact",
-        ...form,
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
       });
+      if (!response.ok) {
+        setSendFailed(true);
+        return;
+      }
 
       setSent(true);
 
@@ -101,8 +107,8 @@ function Footer() {
         email: "",
         message: "",
       });
-    } catch (error) {
-      console.error("Unable to send contact message:", error);
+    } catch {
+      setSendFailed(true);
     } finally {
       setLoading(false);
     }
@@ -217,6 +223,9 @@ function Footer() {
                     </>
                   )}
                 </BrutalButton>
+                {sendFailed && (
+                  <p role="alert">Couldn’t send your message. Please try again or use the email link.</p>
+                )}
               </form>
             ) : (
               <div
@@ -295,15 +304,15 @@ function Footer() {
             </div>
           </div>
 
-          <div className="mono site-footer__meta">
-            <nav className="site-footer__links" aria-label="Portfolio pages">
+          <div className="mono site-footer__copy">
+            <nav className="site-footer__pages" aria-label="Portfolio pages">
               <a href="/about">About</a>
               <a href="/contact">Contact</a>
               <a href="/blog">Blog</a>
-              <a href="/developers">Developers</a>
               <a href="/privacy">Privacy</a>
             </nav>
-            <p>© {new Date().getFullYear()} Kartikey Sharma</p>
+            <p suppressHydrationWarning>© {new Date().getFullYear()} Kartikey Sharma (@kartikeysharmaks) —
+              All rights reserved.</p>
           </div>
         </div>
       </footer>

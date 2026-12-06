@@ -1,0 +1,216 @@
+[
+  {
+    "slug": "building-accessible-react-interfaces",
+    "title": "Building accessible React interfaces",
+    "category": "tech",
+    "excerpt": "How semantic structure, keyboard behavior, and resilient loading states shape a better React portfolio.",
+    "year": "2026",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "block-0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-0",
+            "text": "A polished interface is not only a visual composition. It is also a document with a useful reading order, controls that work without a mouse, and feedback that remains understandable when data is slow or unavailable.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-1",
+            "text": "Start with the document",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-2",
+            "text": "Use one clear heading hierarchy, landmarks for navigation and main content, and links whose labels make sense outside their surrounding paragraph. These choices help screen-reader users and make the page easier for search engines and agents to interpret.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-3",
+            "text": "Make states explicit",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-4",
+            "text": "Loading, empty, error, and success states should each have a deliberate presentation. A skeleton can preserve layout while data loads, but it should not hide the fact that the content is unavailable. When a form fails, give the user a useful next action instead of only logging an exception.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-5",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-5",
+            "text": "Test the boring paths",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-6",
+            "text": "Keyboard navigation, reduced motion, narrow screens, and a disabled network connection reveal more than a happy-path demo. Small semantic decisions compound into a product that is easier to use, maintain, and recommend.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "travel-notes-from-uttarakhand",
+    "title": "Travel notes from Uttarakhand",
+    "category": "travel",
+    "excerpt": "A field note on slow travel, local context, and telling place-based stories without reducing them to a checklist.",
+    "year": "2026",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "block-0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-0",
+            "text": "Uttarakhand rewards attention. A journey through Haridwar, Rishikesh, Nainital, or Mussoorie is not just a list of viewpoints; it is a chance to notice rivers, working streets, local food, changing light, and the people who give each place its character.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-1",
+            "text": "Leave room for the place",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-2",
+            "text": "The strongest travel stories usually begin with fewer assumptions. Instead of rushing between every landmark, spend time understanding how a destination is used by the people who live there. Early walks, conversations, and unplanned turns often reveal more than a packed itinerary.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-3",
+            "text": "Document with context",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-4",
+            "text": "Photography and video can preserve a moment, but captions and careful framing preserve meaning. Identify the location, acknowledge local context, and avoid presenting a living community as a backdrop. A useful travel note should help someone arrive with curiosity and respect.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-5",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-5",
+            "text": "Travel thoughtfully",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "block-6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text-6",
+            "text": "Keep public spaces clean, support local businesses, follow conservation guidance, and make room for residents. The goal is not simply to collect destinations, but to build a richer relationship with the landscapes and communities across India.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -70,13 +70,20 @@ function Projects() {
                   >
                     {project.tags?.[0] || "Case study"}
                   </span>
-                  <img
-                    src={urlForImage(project.imgUrl, { width: 700, quality: 85 })}
-                    alt={project.title}
-                    loading="lazy"
-                    width="400"
-                    height="280"
-                  />
+                  {project.imgUrl && (
+                    <img
+                      src={urlForImage(project.imgUrl, { width: 760, quality: 78 })}
+                      srcSet={[420, 760].map((width) =>
+                        `${urlForImage(project.imgUrl, { width, quality: 78 })} ${width}w`
+                      ).join(", ")}
+                      sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1440px) 47vw, 700px"
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      width="400"
+                      height="280"
+                    />
+                  )}
                   <div className="projects__overlay">
                     {project.projectLink && (
                       <a

@@ -1,0 +1,6 @@
+{
+  "tech": { "title": "Tech", "description": "Notes on React, software engineering, and what I’m learning as I build for the web." },
+  "travel": { "title": "Travel", "description": "Field notes, photography, and stories from places I’ve visited." },
+  "uttarakhand": { "title": "Uttarakhand", "description": "Notes on the places, people, and everyday life of my home state." },
+  "personal": { "title": "Personal", "description": "Reflections on life, learning, and the projects I keep coming back to." }
+}

@@ -8,7 +8,7 @@ export function Reveal({
   direction = "up",
   ...rest
 }) {
-  const [ref, inView] = useInView({ once: true, rootMargin: "-60px" });
+  const [ref, inView] = useInView();
 
   return (
     <Tag

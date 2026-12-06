@@ -30,7 +30,8 @@ function Header() {
 
           <h1
             id="hero-title"
-            className="hero__title display"
+            className="hero__title display animate-hero-fade-up"
+            style={{ animationDelay: "0.35s" }}
           >
             Kartikey Sharma
           </h1>
@@ -46,7 +47,7 @@ function Header() {
             className="hero__role mono animate-hero-fade-up"
             style={{ animationDelay: "0.45s" }}
           >
-            {"// Software Engineer · Full Stack Developer · Travel Creator"}
+            {"// Software Engineer · Full Stack Developer · Travel Content Creator"}
           </p>
 
           <p
@@ -71,11 +72,21 @@ function Header() {
           </div>
         </div>
 
-        <div className="hero__visual">
+        <div className="hero__visual animate-hero-visual">
           <div className="hero__frame brutal-card">
             <span className="hero__est mono">Est. 2020</span>
 
             <picture>
+              <source
+                media="(max-width: 480px)"
+                srcSet={`${process.env.PUBLIC_URL}/static/media/portrait-mobile.6cde53cf.avif`}
+                type="image/avif"
+              />
+              <source
+                media="(min-width: 481px)"
+                srcSet={`${process.env.PUBLIC_URL}/static/media/portrait-desktop.ed049238.avif`}
+                type="image/avif"
+              />
               <source
                 media="(max-width: 480px)"
                 srcSet={`${process.env.PUBLIC_URL}/profilepic-mobile.webp`}

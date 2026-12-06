@@ -1,28 +1,37 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useInView(options = {}) {
+const revealCallbacks = new WeakMap();
+let revealObserver;
+
+export function useInView() {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          if (options.once !== false) observer.disconnect();
-        } else if (!options.once) {
-          setInView(false);
+    const element = ref.current;
+    if (!element || inView) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return undefined;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          revealCallbacks.get(entry.target)?.();
+          revealCallbacks.delete(entry.target);
         }
-      },
-      { threshold: options.threshold ?? 0.15, rootMargin: options.rootMargin ?? "0px" }
-    );
+      }, { threshold: 0.15, rootMargin: "-60px" });
+    }
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [options.once, options.threshold, options.rootMargin]);
+    revealCallbacks.set(element, () => setInView(true));
+    revealObserver.observe(element);
+    return () => {
+      revealObserver.unobserve(element);
+      revealCallbacks.delete(element);
+    };
+  }, [inView]);
 
   return [ref, inView];
 }

@@ -1,21 +1,12 @@
-import { lazy, Suspense } from "react";
-
 import Header from "./container/Header/Header";
-import { Navbar } from "./components";
-
-const About = lazy(() => import("./container/About/About"));
-const Projects = lazy(() => import("./container/Projects/Projects"));
-const Education = lazy(() => import("./container/Education/Education"));
-const Work = lazy(() => import("./container/Work/Work"));
-const Skills = lazy(() => import("./container/Skills/Skills"));
-const Testimonials = lazy(
-  () => import("./container/Testimonials/Testimonials"),
-);
-const Footer = lazy(() => import("./container/Footer/Footer"));
-
-function SectionFallback() {
-  return <div className="section-fallback" aria-hidden="true" />;
-}
+import Navbar from "./components/Navbar/Navbar";
+import About from "./container/About/About";
+import Projects from "./container/Projects/Projects";
+import Education from "./container/Education/Education";
+import Work from "./container/Work/Work";
+import Skills from "./container/Skills/Skills";
+import Testimonials from "./container/Testimonials/Testimonials";
+import Footer from "./container/Footer/Footer";
 
 function App() {
   return (
@@ -29,19 +20,15 @@ function App() {
       <main id="main-content">
         <Header />
 
-        <Suspense fallback={<SectionFallback />}>
-          <About />
-          <Projects />
-          <Education />
-          <Work />
-          <Skills />
-          <Testimonials />
-        </Suspense>
+        <About />
+        <Projects />
+        <Education />
+        <Work />
+        <Skills />
+        <Testimonials />
       </main>
 
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
+      <Footer />
     </>
   );
 }

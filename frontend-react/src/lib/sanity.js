@@ -1,62 +1,40 @@
-import sanityClient from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 
 const projectId = process.env.REACT_APP_SANITY_PROJECT_ID;
 const dataset = "production";
-const apiVersion = "2022-02-01";
 const CACHE_KEY = "portfolio_data_v6";
 
-/** Read-only client — no token so Sanity CDN can serve cached responses. */
-export const readClient = sanityClient({
-  projectId,
-  dataset,
-  apiVersion,
-  useCdn: true,
-});
-
-/** Write client — used only for contact form submissions. */
-export const writeClient = sanityClient({
-  projectId,
-  dataset,
-  apiVersion,
-  useCdn: false,
-  token: process.env.REACT_APP_SANITY_TOKEN,
-});
-
-/** @deprecated Use readClient — kept for backward compatibility. */
-export const client = readClient;
-
-const builder = imageUrlBuilder(readClient);
+const builder = imageUrlBuilder({ projectId, dataset });
 
 export const urlFor = (source) => builder.image(source);
 
 export const urlForImage = (
   source,
-  { width = 800, quality = 80, format = "webp" } = {}
+  { width = 800, quality = 80 } = {}
 ) => {
   if (!source) return "";
   return builder
     .image(source)
     .width(width)
     .quality(quality)
-    .format(format)
+    .fit("max")
     .auto("format")
     .url();
 };
 
-export const PORTFOLIO_QUERY = `{
-  "abouts": *[_type == "abouts"] { title, description, imgUrl },
-  "works": *[_type == "works"] | order(_createdAt desc) {
-    _id, title, description, projectLink, codeLink, imgUrl, tags
-  },
-  "experiences": *[_type == "experiences"] { year, works },
-  "educations": *[_type == "educations"] | order(coalesce(sortOrder, 999) asc, _createdAt asc) {
-    _id, degree, institution, period, description, tag, sortOrder
-  },
-  "skills": *[_type == "skills"] { name, bgColor, icon },
-  "testimonials": *[_type == "testimonials"] { name, company, imgurl, feedback },
-  "brands": *[_type == "brands"] { _id, name, imgUrl }
-}`;
+async function fetchPortfolioContent() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch("/api/portfolio-content", { signal: controller.signal });
+    if (!response.ok) {
+      throw new Error(`Portfolio content returned HTTP ${response.status}`);
+    }
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 /** Returns cached portfolio data (including stale) for instant first paint. */
 export function readPortfolioCache() {
@@ -81,8 +59,18 @@ function writePortfolioCache(data) {
   }
 }
 
-export async function fetchPortfolioData() {
-  const data = await readClient.fetch(PORTFOLIO_QUERY);
-  writePortfolioCache(data);
-  return data;
+let pendingPortfolio;
+
+export function fetchPortfolioData() {
+  if (!pendingPortfolio) {
+    pendingPortfolio = fetchPortfolioContent()
+      .then((data) => {
+        writePortfolioCache(data);
+        return data;
+      })
+      .finally(() => {
+        pendingPortfolio = undefined;
+      });
+  }
+  return pendingPortfolio;
 }
