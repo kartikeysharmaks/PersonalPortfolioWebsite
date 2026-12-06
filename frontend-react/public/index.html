@@ -155,13 +155,33 @@
         });
         gtag("event", "page_view");
       }
-      window.addEventListener("load", function () {
-        if ("requestIdleCallback" in window) {
-          window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
-        } else {
-          window.setTimeout(loadAnalytics, 1000);
+      (function () {
+        var engagementEvents = ["pointerdown", "keydown", "scroll"];
+        // Count passive readers too, while leaving initial rendering and hydration time to finish.
+        var readerTimer = window.setTimeout(scheduleAnalytics, 8000);
+        function scheduleAnalytics() {
+          window.clearTimeout(readerTimer);
+          engagementEvents.forEach(function (event) {
+            window.removeEventListener(event, scheduleAnalytics);
+          });
+          function afterLoad() {
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () {
+                if ("requestIdleCallback" in window) {
+                  window.requestIdleCallback(loadAnalytics, { timeout: 2000 });
+                } else {
+                  window.setTimeout(loadAnalytics, 0);
+                }
+              });
+            });
+          }
+          if (document.readyState === "complete") afterLoad();
+          else window.addEventListener("load", afterLoad, { once: true });
         }
-      }, { once: true });
+        engagementEvents.forEach(function (event) {
+          window.addEventListener(event, scheduleAnalytics, { passive: true });
+        });
+      })();
     </script>
   </head>
 

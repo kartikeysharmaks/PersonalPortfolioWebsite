@@ -1,5 +1,6 @@
 import {
   createContext,
+  startTransition,
   useContext,
   useEffect,
   useState,
@@ -17,13 +18,20 @@ export function PortfolioProvider({ children, initialPortfolio, refresh = true }
     if (!refresh) return undefined;
     let cancelled = false;
 
-    (async () => {
+    async function updatePortfolio() {
       try {
         const data = await fetchPortfolioData();
-        if (!cancelled) {
+        if (cancelled) return;
+        if (initialPortfolio) {
+          // The API and pre-render share the same projection. Preserve the hydrated tree
+          // when refreshing an older snapshot returns the same content.
+          if (JSON.stringify(initialPortfolio) !== JSON.stringify(data)) {
+            startTransition(() => setPortfolio(data));
+          }
+        } else {
           setPortfolio(data);
-          setError(null);
         }
+        setError(null);
       } catch (err) {
         if (!cancelled && !portfolio) {
           setError(err);
@@ -31,13 +39,25 @@ export function PortfolioProvider({ children, initialPortfolio, refresh = true }
       } finally {
         if (!cancelled) setLoading(false);
       }
-    })();
+    }
+
+    let refreshTask;
+    if (!initialPortfolio) {
+      updatePortfolio();
+    } else if (typeof window.requestIdleCallback === "function") {
+      const task = window.requestIdleCallback(updatePortfolio, { timeout: 3000 });
+      refreshTask = () => window.cancelIdleCallback(task);
+    } else {
+      const task = window.setTimeout(updatePortfolio, 1000);
+      refreshTask = () => window.clearTimeout(task);
+    }
 
     return () => {
       cancelled = true;
+      refreshTask?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [refresh]);
+  }, [refresh, initialPortfolio]);
 
   return (
     <PortfolioContext.Provider value={{ portfolio, loading, error }}>

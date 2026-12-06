@@ -65,6 +65,8 @@ if (process.argv.includes("--build")) {
   for (const file of portraitFiles) assert.ok(root.includes(`/${file}`));
   assert.match(root, /fetchpriority="high"/);
   assert.doesNotMatch(html, /rel="preload"[^>]+portrait-/);
+  assert.match(html, /<style id="homepage-styles">[^<]+<\/style>/);
+  assert.doesNotMatch(html, /<link[^>]+\/static\/css\/main\.[^>]+rel="stylesheet"/);
   assert.doesNotMatch(html, /id="no-js-content"/);
   const snapshot = JSON.parse(html.match(/<script id="portfolio-data" type="application\/json">([^<]+)<\/script>/)[1]);
   if (snapshot.renderedAt && snapshot.portfolio.works?.length) {
